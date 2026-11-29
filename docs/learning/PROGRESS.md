@@ -72,7 +72,7 @@ release numbers.
 | Active version              | V1                                      |
 | Active phase                | A - Professional initialization         |
 | Active roadmap step         | 08                                      |
-| Active substep              | Synchronization - awaiting approval     |
+| Active substep              | 08-H - Documentary closure             |
 | Last completed roadmap step | 07                                      |
 | Completed roadmap steps     | 7/225                                   |
 | Completed V1 steps          | 7/50                                    |
@@ -80,8 +80,8 @@ release numbers.
 | Global roadmap completion   | 3.11%                                   |
 | Local Git repository        | Initialized                             |
 | Active Git branch           | main                                    |
-| Git commits                 | 2 at last verified checkpoint           |
-| Remote repository           | Created; public; empty; not associated  |
+| Git commits                 | 3 local and published at checkpoint     |
+| Remote repository           | Public; associated and synchronized     |
 | Published releases          | 0                                       |
 | Application source code     | Not introduced                          |
 | Maven project               | Not introduced                          |
@@ -92,12 +92,12 @@ release numbers.
 The repository foundations were completed and their final document
 was confirmed locally by SHA-256 before step 06 began.
 
-Step 06 is completed, including its separate documentation commit
-`bd699a6`. Step 07 repository creation and configuration passed all
-75 recorded acceptance criteria. The public GitHub repository is empty
-and has not been associated with the local repository.
-This closure record requires local installation, review and a separate
-documentation commit. Step 08 remains planned, subject to maintainer approval.
+Steps 06 and 07 are completed, including their documentary commits
+`bd699a6` and `de534dc`. Step 08 technical missions A through G passed
+119/119 acceptance criteria. The public repository is synchronized.
+Step 08 remains in progress until this closure record is installed,
+reviewed, committed separately and synchronized. Step 09 requires
+maintainer approval.
 
 The separate AI agent supervision learning exercise remains deferred.
 
@@ -254,7 +254,7 @@ providers remain subject to technical evaluation.
 | 05   | Establish repository documentation and conventions      | COMPLETED |
 | 06   | Create the first validated commit                       | COMPLETED |
 | 07   | Create the remote GitHub repository                     | COMPLETED |
-| 08   | Associate and synchronize local and remote repositories | PLANNED   |
+| 08   | Associate and synchronize local and remote repositories | IN_PROGRESS |
 | 09   | Establish the GitHub development workflow               | PLANNED   |
 | 10   | Organize project backlog, issues and milestones         | PLANNED   |
 
@@ -326,8 +326,7 @@ Validated activities:
 
 Validation result: 35/35 criteria satisfied.
 
-Remote commit attribution remains to be verified after the first
-authorized synchronization with GitHub.
+Remote commit attribution was subsequently verified during step 08-G.
 
 ## 10. Step 05 - Repository Foundations
 
@@ -459,8 +458,9 @@ Validation result: 17/17 criteria accepted.
 
 Recorded checks: 20/20 passed.
 
-The GitHub-rendered document, badge display and relative links
-remain subject to remote repository verification.
+GitHub README rendering and internal navigation were verified during
+step 08-G through visual review and maintainer confirmation. No separate
+new badge validation is claimed.
 
 ### 10.5. Agent Governance
 
@@ -799,10 +799,12 @@ No application-level tests have been introduced at this stage.
 | ------------------------------------- | --------: | ----: |
 | Step 06 - Initial commit              |        68 |    68 |
 | Step 07 - GitHub repository setup     |        75 |    75 |
+| Step 08 - Repository synchronization  |       119 |   119 |
 
 The step 07 configuration checks (12/12) and security baseline controls
 (14/14) are complementary evidence, not additional acceptance criteria.
-Local installation and documentary commit of this update remain pending.
+Step 08 technical acceptance is complete; documentary closure remains
+pending. Its complementary checks are recorded separately in section 22.
 
 ## 12. Current Repository Structure
 
@@ -854,6 +856,12 @@ have been introduced yet.
 
 See BASELINE-07-F in section 22 for the full configuration record.
 
+Step 08 verified the historical file inventory, targeted secret and
+privacy scans, commit metadata, publication gate and synchronization.
+See AUDIT-V1-08-D and BASELINE-08-D in section 22. These controls are
+heuristic where applicable and do not prove operational effectiveness
+of server-side security protections.
+
 ### 13.2. Planned Application Security Measures
 
 | Measure                           | Status  |
@@ -881,13 +889,14 @@ No application-level security guarantees are currently claimed.
 | ID        | Description                                                        | Status   |
 | --------- | ------------------------------------------------------------------ | -------- |
 | ISSUE-001 | Multiple Java installations and inconsistent global Java selection | OPEN     |
-| ISSUE-002 | Remote commit attribution not yet verified                         | PLANNED  |
+| ISSUE-002 | Remote commit attribution verified in step 08-G                    | RESOLVED |
 | ISSUE-003 | Git index line-ending normalization for the initial eleven files   | RESOLVED |
 | ISSUE-004 | Effective editor configuration behavior not fully verified         | PLANNED  |
-| ISSUE-005 | GitHub README rendering not yet verified                           | PLANNED  |
+| ISSUE-005 | GitHub README rendering verified in step 08-G                      | RESOLVED |
 | ISSUE-006 | Private vulnerability reporting configured                         | RESOLVED |
 | ISSUE-007 | Application-level tests not yet available                          | PLANNED  |
 | ISSUE-008 | Final repository documentation audit closure                       | RESOLVED |
+| SYNC-FIND-001 | PowerShell native argument quoting in JQ filter                 | RESOLVED |
 
 ISSUE-001 does not block the current documentation activities.
 
@@ -902,6 +911,7 @@ project-specific Java configuration strategy.
 | DEF-002 | Evaluation of hierarchical AGENTS.md instructions      | DEFERRED |
 | DEF-003 | Evaluation of a separate Contributor License Agreement | DEFERRED |
 | DEF-004 | README navigation improvements                         | DEFERRED |
+| SYNC-OBS-001 | README collaborative workflow status wording (step 09) | DEFERRED |
 
 Deferred work must not be counted as completed.
 
@@ -932,7 +942,7 @@ The remaining professional initialization sequence is:
 
 | Step | Objective                                   |
 | ---- | ------------------------------------------- |
-| 08   | Associate and synchronize the repositories  |
+| 08   | Complete documentary closure and synchronization |
 | 09   | Establish the collaborative GitHub workflow |
 | 10   | Organize backlog, issues and milestones     |
 
@@ -1054,30 +1064,37 @@ without duplicating sensitive or unnecessarily large logs.
 
 ## 21. Current Checkpoint
 
-Current activity: V1 / Phase A / Step 08 (PLANNED)
+Current activity: V1 / Phase A / Step 08-H (IN_PROGRESS)
 
-Step 06 is completed (68/68 criteria), including its documentary commit.
-Step 07 configuration is verified (75/75 criteria); local installation
-and the separate closure commit remain pending.
+Steps 06 and 07 are completed. Step 08-A through 08-G are completed
+(119/119 acceptance criteria). Documentary closure is pending.
 
-Last verified local HEAD: `bd699a6`.
+Last verified local, tracking and remote HEAD:
+`de534dc5d1a75fe39a49f8f12f39bd3bfff31390`.
 Initial commit: `b7ca7f4e69ac065ef878a97689fa6579100ed411`.
 
 Remote repository: https://github.com/Bambino48/dev-log-analyzer
-Visibility: PUBLIC. No remote references were announced at the last check.
-No local remote is configured; no commits have been published.
+Visibility: PUBLIC. Default branch: main. Upstream: origin/main.
+Three local and published commits; zero ahead and zero behind.
+The working tree was clean at the verified pre-documentary checkpoint.
 
 ### Next Activity
 
-08 - Associate and synchronize the local and remote repositories after
-maintainer approval and a targeted pre-publication confidentiality review.
+Install and review this progress update, then create its separate
+documentary commit and synchronize it with GitHub after authorization.
+After successful verification, close step 08 and advance to 8/225
+(3.56%), V1: 8/50 (16%), Phase A: 8/10 (80%).
+
+Step 09 - Establish the professional GitHub development workflow -
+remains planned until the maintainer approves its start.
 
 ### Authorization Boundary
 
 Do not stage, commit or publish repository files without explicit
-maintainer authorization. Preserve the existing commits; do not amend
-or force push. Review and commit this closure document separately before
-starting step 08. No publication is authorized by this document alone.
+maintainer authorization. The prior authorization covered the first
+three published commits; it does not authorize this new update.
+Preserve existing commits; do not amend or force push. Review the
+documentary diff and its confidentiality before publication.
 
 The separate AI agent supervision learning exercise remains deferred.
 
@@ -1647,3 +1664,174 @@ Proposed separate closure commit:
 No new commit or remote association is claimed by this update.
 Step 08 requires maintainer approval. Review all commits intended for
 public publication for sensitive information before pushing.
+
+### 2026-11-29 - Step 07 Documentary Commit
+
+The maintainer created `de534dc` with subject
+`docs(progress): record GitHub repository configuration`. Only
+PROGRESS.md changed (195 insertions, 30 deletions). The commit
+succeeded, the working tree was clean and three local commits were
+verified. The installed step 07 document matched its delivered
+SHA-256 after a verified binary copy; DOC-FIND-007 is resolved.
+This supersedes the pending documentary closure of step 07.
+Step 07 is completed (75/75).
+
+### 2026-11-29 - Repository Synchronization (Step 08)
+
+Report identifier: REPORT-V1-08
+
+Status: VERIFIED (technical acceptance); documentary closure pending.
+
+#### Acceptance Criteria
+
+| Mission | Satisfied | Total | Status |
+| ------- | --------: | ----: | ------ |
+| 08-A - Preparation | 9 | 9 | COMPLETED |
+| 08-B - Remote association | 8 | 8 | COMPLETED |
+| 08-C - Remote communication | 8 | 8 | COMPLETED |
+| 08-D - Pre-publication security | 54 | 54 | COMPLETED |
+| 08-E - First push and upstream | 10 | 10 | COMPLETED |
+| 08-F - Synchronization verification | 14 | 14 | COMPLETED |
+| 08-G - Presentation and attribution | 16 | 16 | COMPLETED |
+| Total (SYNC-001 through SYNC-119) | 119 | 119 | VERIFIED |
+
+08-H is the documentary closure. No additional acceptance criteria
+are counted in this total.
+
+#### Authentication and Remote Configuration
+
+Existing Git credential helpers were retained. GitHub CLI authentication
+was confirmed for the approved account over HTTPS using the credential
+store. The active credential was masked in diagnostic output. No global
+Git configuration change was required. The origin fetch and push URLs
+resolved to the approved repository. The standard remote fetch refspec
+was configured. The API confirmed push permission; the initial remote
+advertised no references.
+
+#### Pre-Publication Security Audit
+
+Audit identifier: AUDIT-V1-08-D
+
+Baseline identifier: BASELINE-08-D
+
+| Sub-mission | Satisfied | Total |
+| ----------- | --------: | ----: |
+| 08-D.1 - Historical inventory | 8 | 8 |
+| 08-D.2 - Historical filenames | 7 | 7 |
+| 08-D.3 - Historical secrets | 10 | 10 |
+| 08-D.4 - Historical privacy | 8 | 8 |
+| 08-D.5 - Commit metadata | 10 | 10 |
+| 08-D.6 - Publication gate | 11 | 11 |
+| Total | 54 | 54 |
+
+| Control | Recorded result |
+| ------- | --------------- |
+| Audited HEAD | de534dc5d1a75fe39a49f8f12f39bd3bfff31390 |
+| Git integrity | git fsck --full --strict: exit 0 |
+| Historical commits | 3 |
+| Unique file paths | 11 |
+| Historical file entries | 33 |
+| Reachable objects | 25 (3 commits, 9 trees, 13 blobs) |
+| Filename rules and evaluations | 10 / 330 |
+| Secret rules and evaluations | 15 / 195 |
+| Privacy rules and evaluations | 7 / 91 |
+| Total historical pattern evaluations | 616 |
+| Sensitive findings | 0 |
+| Secret synthetic tests | 30/30 |
+| Privacy synthetic tests | 14/14 |
+| Metadata checks | 24/24 |
+| Unsigned commits | 3 |
+| Publication gate checks | 6/6 |
+| Dry run | exit 0 |
+| Remote references after dry run | None |
+| Public publication authorization | Explicitly granted |
+
+The maintainer expressly authorized public publication of the three
+audited commits. The approved author and committer identities and
+noreply addresses matched all three commits. The subjects, empty
+message bodies and linear parent chain were verified.
+
+The scans are targeted heuristics over filenames and text content.
+Synthetic tests establish basic pattern behavior, not exhaustive
+coverage. The counts are not application tests or security certification.
+The dry run does not guarantee acceptance by all server-side controls.
+
+#### First Publication and Synchronization
+
+| Property | Verified result |
+| -------- | --------------- |
+| Publication date | 2026-11-29 |
+| Remote | origin |
+| Published branch | main |
+| Push result | exit 0; new branch created |
+| Objects transferred | 25/25 |
+| Objects compressed | 18/18 |
+| Deltas resolved | 6/6 |
+| Reported transfer size | 58.15 KiB |
+| Reported throughput | 1.53 MiB/s |
+| Upstream | origin/main |
+| Local and remote HEAD | de534dc5d1a75fe39a49f8f12f39bd3bfff31390 |
+| Local and published commits | 3 |
+| Ahead / behind | 0 / 0 |
+| Fetch result | exit 0 |
+| Synchronization checks | 10/10 |
+| Working tree | Clean at verified checkpoint |
+
+The push used an explicit main-to-main refspec, upstream setup and
+no automatic tag following. No force push or history rewrite was
+performed. An independent remote reference query and fetch confirmed
+that local HEAD, origin/main and the remote main matched exactly.
+The local symbolic origin/HEAD reference was also observed.
+
+#### GitHub Presentation and Attribution
+
+GitHub CLI confirmed the public, non-empty, non-archived repository,
+the main default branch, approved description, nine approved topics
+and Apache-2.0 license recognition. The published tree contained all
+eleven expected files with no missing or unexpected paths. The tree
+response was not truncated; the corrective inventory passed 8/8 checks.
+
+All three commits were attributed to Bambino48 as both author and
+committer (6/6 associations). GitHub reported all three as unsigned.
+Attribution does not imply cryptographic signature verification.
+
+The supplied video supported review of README rendering, Markdown
+headings, tables, code blocks and Mermaid diagrams. Internal link
+navigation, public history visibility and unauthenticated access were
+confirmed by the maintainer, not independently retested.
+
+#### Findings and Residual Risks
+
+| Identifier | Description | Status |
+| ---------- | ----------- | ------ |
+| SYNC-FIND-001 | Native PowerShell quoting caused a JQ filter failure | RESOLVED |
+| SYNC-OBS-001 | README collaborative workflow wording needs updating | DEFERRED |
+
+The failed JQ request returned exit 1. A native PowerShell JSON
+deserialization and filtering approach succeeded against the published
+commit. No repository content or configuration was changed by the fix.
+The README wording update is deferred to step 09.
+
+The historical security scans do not establish absence of all secrets or
+private information. Server-side Push Protection effectiveness has not
+been demonstrated by a controlled rejection test. The previous security
+configuration baseline remains a historical record, not a new
+configuration audit. Branch protection, rulesets, signing evaluation and
+collaborative workflow remain for step 09. Dependency and CI controls
+remain scheduled at their respective roadmap stages. No application
+source code, application tests, releases or production deployment exist.
+
+#### Documentary Closure Boundary
+
+At the last verified checkpoint, seven roadmap steps were completed.
+This update records step 08 technical acceptance, but does not claim
+installation, a fourth commit or its publication. Review the changed
+document, confirm its integrity and obtain maintainer authorization
+before committing and publishing it.
+
+Proposed documentary commit:
+`docs(progress): record repository synchronization`.
+
+After successful documentary synchronization, the roadmap advances to
+8/225 (3.56%), V1: 8/50 (16%), Phase A: 8/10 (80%).
+Next planned step: 09 - Professional GitHub development workflow.
