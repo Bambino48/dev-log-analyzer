@@ -1,0 +1,187 @@
+# ============================================================
+# DevLogAnalyzer
+# Cross-platform editor configuration
+# ============================================================
+
+root = true
+
+# ------------------------------------------------------------
+# 1. Default conventions
+# ------------------------------------------------------------
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+tab_width = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# ------------------------------------------------------------
+# 2. Java and Kotlin
+# ------------------------------------------------------------
+
+[*.{java,kt,kts}]
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# ------------------------------------------------------------
+# 3. Maven and XML configuration
+# ------------------------------------------------------------
+
+[*.xml]
+indent_style = space
+indent_size = 4
+
+# ------------------------------------------------------------
+# 4. Properties and environment configuration
+# ------------------------------------------------------------
+
+[*.properties]
+indent_style = space
+indent_size = 4
+
+[.env*]
+indent_style = space
+indent_size = 4
+
+# ------------------------------------------------------------
+# 5. Structured configuration files
+# ------------------------------------------------------------
+
+[*.{json,jsonc,yaml,yml,toml}]
+indent_style = space
+indent_size = 2
+tab_width = 2
+
+# ------------------------------------------------------------
+# 6. JavaScript and TypeScript
+# ------------------------------------------------------------
+
+[*.{js,mjs,cjs,jsx,ts,tsx}]
+indent_style = space
+indent_size = 2
+tab_width = 2
+
+# ------------------------------------------------------------
+# 7. HTML and stylesheets
+# ------------------------------------------------------------
+
+[*.{html,css,scss,less}]
+indent_style = space
+indent_size = 2
+tab_width = 2
+
+# ------------------------------------------------------------
+# 8. Documentation
+# ------------------------------------------------------------
+
+[*.{md,markdown}]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = false
+
+# ------------------------------------------------------------
+# 9. Database scripts
+# ------------------------------------------------------------
+
+[*.sql]
+indent_style = space
+indent_size = 4
+
+# ------------------------------------------------------------
+# 10. Unix shell scripts
+# ------------------------------------------------------------
+
+[*.{sh,bash,zsh}]
+end_of_line = lf
+indent_style = space
+indent_size = 4
+
+[mvnw]
+end_of_line = lf
+indent_style = space
+indent_size = 4
+
+# ------------------------------------------------------------
+# 11. PowerShell scripts
+# ------------------------------------------------------------
+
+[*.{ps1,psm1,psd1}]
+end_of_line = lf
+indent_style = space
+indent_size = 4
+
+# ------------------------------------------------------------
+# 12. Windows command scripts
+# ------------------------------------------------------------
+
+[*.{bat,cmd}]
+end_of_line = crlf
+indent_style = space
+indent_size = 4
+
+# ------------------------------------------------------------
+# 13. Containers and infrastructure
+# ------------------------------------------------------------
+
+[{Dockerfile,Dockerfile.*}]
+indent_style = space
+indent_size = 4
+
+[*.{tf,tfvars,hcl}]
+indent_style = space
+indent_size = 2
+tab_width = 2
+
+# ------------------------------------------------------------
+# 14. Makefiles
+# ------------------------------------------------------------
+
+[{Makefile,makefile,GNUmakefile,*.mk}]
+indent_style = tab
+indent_size = tab
+tab_width = 4
+
+# ------------------------------------------------------------
+# 15. CSV and TSV datasets
+# ------------------------------------------------------------
+
+[*.{csv,tsv}]
+indent_style = unset
+indent_size = unset
+tab_width = unset
+trim_trailing_whitespace = false
+
+# ------------------------------------------------------------
+# 16. Synthetic demonstration logs
+# ------------------------------------------------------------
+
+[samples/synthetic/*.log]
+indent_style = unset
+indent_size = unset
+tab_width = unset
+trim_trailing_whitespace = false
+insert_final_newline = unset
+
+# ------------------------------------------------------------
+# 17. Raw test fixtures
+# ------------------------------------------------------------
+
+# Do not request automatic content transformations
+# for byte-sensitive test fixtures.
+
+[src/test/resources/fixtures/raw/**]
+charset = unset
+end_of_line = unset
+indent_style = unset
+indent_size = unset
+tab_width = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+
+# ============================================================
+# End of editor configuration
+# ============================================================

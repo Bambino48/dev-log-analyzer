@@ -1,0 +1,191 @@
+# ============================================================
+# DevLogAnalyzer
+# Git attributes and cross-platform file normalization
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. Default text normalization
+# ------------------------------------------------------------
+
+* text=auto eol=lf
+
+# ------------------------------------------------------------
+# 2. Repository configuration files
+# ------------------------------------------------------------
+
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.editorconfig text eol=lf
+.gitmodules text eol=lf
+
+# ------------------------------------------------------------
+# 3. Documentation
+# ------------------------------------------------------------
+
+*.md text eol=lf
+*.txt text eol=lf
+*.rst text eol=lf
+*.adoc text eol=lf
+
+LICENSE text eol=lf
+NOTICE text eol=lf
+
+# ------------------------------------------------------------
+# 4. Java, Kotlin and JVM source files
+# ------------------------------------------------------------
+
+*.java text eol=lf
+*.kt text eol=lf
+*.kts text eol=lf
+*.properties text eol=lf
+
+# ------------------------------------------------------------
+# 5. Configuration and structured data
+# ------------------------------------------------------------
+
+*.xml text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.conf text eol=lf
+*.cfg text eol=lf
+
+.env.example text eol=lf
+.env.*.example text eol=lf
+
+# ------------------------------------------------------------
+# 6. Maven Wrapper
+# ------------------------------------------------------------
+
+/mvnw text eol=lf
+/mvnw.cmd text eol=crlf
+/.mvn/wrapper/maven-wrapper.properties text eol=lf
+/.mvn/wrapper/maven-wrapper.jar binary -eol
+
+# ------------------------------------------------------------
+# 7. Scripts and command-line tools
+# ------------------------------------------------------------
+
+*.sh text eol=lf
+*.bash text eol=lf
+*.zsh text eol=lf
+
+*.ps1 text eol=lf
+*.psm1 text eol=lf
+*.psd1 text eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# ------------------------------------------------------------
+# 8. Frontend source files
+# ------------------------------------------------------------
+
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.jsx text eol=lf
+
+*.ts text eol=lf
+*.tsx text eol=lf
+
+*.html text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.less text eol=lf
+
+# ------------------------------------------------------------
+# 9. Database and structured exports
+# ------------------------------------------------------------
+
+*.sql text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+
+# ------------------------------------------------------------
+# 10. Container and infrastructure files
+# ------------------------------------------------------------
+
+Dockerfile text eol=lf
+Dockerfile.* text eol=lf
+.dockerignore text eol=lf
+
+*.tf text eol=lf
+*.tfvars text eol=lf
+*.hcl text eol=lf
+
+# ------------------------------------------------------------
+# 11. Synthetic demonstration logs
+# ------------------------------------------------------------
+
+/samples/synthetic/*.log text eol=lf
+
+# ------------------------------------------------------------
+# 12. Images and media
+# ------------------------------------------------------------
+
+*.png binary -eol
+*.jpg binary -eol
+*.jpeg binary -eol
+*.gif binary -eol
+*.webp binary -eol
+*.ico binary -eol
+*.bmp binary -eol
+
+*.svg text eol=lf
+
+*.mp3 binary -eol
+*.mp4 binary -eol
+*.wav binary -eol
+*.webm binary -eol
+
+# ------------------------------------------------------------
+# 13. Archives and compiled artifacts
+# ------------------------------------------------------------
+
+*.jar binary -eol
+*.war binary -eol
+*.ear binary -eol
+*.class binary -eol
+
+*.zip binary -eol
+*.tar binary -eol
+*.gz binary -eol
+*.7z binary -eol
+*.rar binary -eol
+
+*.exe binary -eol
+*.dll binary -eol
+*.so binary -eol
+*.bin binary -eol
+
+# ------------------------------------------------------------
+# 14. Documents and fonts
+# ------------------------------------------------------------
+
+*.pdf binary -eol
+*.docx binary -eol
+*.xlsx binary -eol
+*.pptx binary -eol
+
+*.ttf binary -eol
+*.otf binary -eol
+*.woff binary -eol
+*.woff2 binary -eol
+
+# ------------------------------------------------------------
+# 15. Raw test fixtures
+# ------------------------------------------------------------
+
+# Preserve the exact original bytes of raw test fixtures.
+# These files may contain CRLF, mixed line endings,
+# invalid encodings or intentionally malformed data.
+
+/src/test/resources/fixtures/raw/** binary -eol
+
+# ============================================================
+# End of Git attributes
+# ============================================================
