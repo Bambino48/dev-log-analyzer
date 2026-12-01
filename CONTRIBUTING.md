@@ -21,8 +21,12 @@ previously approved architectural decisions.
 Do not introduce functionality belonging to future roadmap stages
 without maintainer approval.
 
-The collaborative GitHub workflow described in this document will
-become operational once the remote repository has been configured.
+The GitHub repository and its initial branch protection rules are
+configured. Contributions must follow the protected GitHub workflow
+described in this document.
+
+The workflow is undergoing operational validation. Additional quality
+and security gates will be introduced progressively.
 
 ## 2. Contribution Principles
 
@@ -121,7 +125,7 @@ verification command.
 
 ## 5. Reporting Bugs
 
-Use the project's issue tracker when it becomes available.
+Use the project's GitHub issue tracker for non-sensitive bug reports.
 
 A useful bug report should contain:
 
@@ -183,27 +187,61 @@ approval before development begins.
 
 ## 7. Branching Strategy
 
-DevLogAnalyzer adopts GitHub Flow as its intended collaborative
-branching strategy.
+DevLogAnalyzer adopts GitHub Flow as its collaborative branching
+strategy.
 
-The primary branch is:
+The primary and only permanent development branch is:
 
 ```text
 main
 ```
 
-Once the collaborative workflow is operational:
+The standard contribution workflow is:
 
-1. Start from an up-to-date main branch.
-2. Create a focused working branch.
+1. Start from a synchronized and clean main branch.
+2. Create a focused temporary working branch.
 3. Implement the approved change.
 4. Execute relevant validation checks.
-5. Submit a pull request.
-6. Address review feedback.
-7. Merge after approval and required checks.
+5. Create signed commits.
+6. Publish the working branch.
+7. Submit a pull request targeting main.
+8. Review the complete diff and address review feedback.
+9. Resolve required review conversations.
+10. Merge after applicable approvals and required checks.
+11. Delete the merged working branch and synchronize local main.
 
-The initial repository setup follows a separate approved
-initialization workflow.
+The main branch is protected by an active GitHub Repository Ruleset.
+
+The initial protection policy requires:
+
+- Pull requests before merging.
+- Resolution of review conversations.
+- Linear commit history.
+- Squash merging.
+- Protection against branch deletion.
+- Protection against force pushes.
+
+Direct pushes to main are prohibited by the standard contribution
+workflow.
+
+No permanent ruleset bypass actors are configured.
+
+During individual development, independent approval is not required
+by the initial review-count setting. Documented self-review remains
+necessary and must not be represented as independent approval.
+
+Mandatory server-side commit signature verification and automated
+status checks will be introduced after their respective prerequisites
+have been validated.
+
+The initial repository setup was completed through a separate
+approved initialization workflow. Historical initialization commits
+must not be rewritten solely to introduce signatures.
+
+Emergency corrections should follow the standard pull request
+workflow whenever possible. Exceptional administrative changes
+require documented justification, limited scope, restoration of
+protections and verification of the restored configuration.
 
 ## 8. Branch Naming
 
@@ -213,6 +251,7 @@ Use descriptive branch names with an appropriate prefix.
 |---|---|
 | `feat/` | New functionality |
 | `fix/` | Bug fixes |
+| `hotfix/` | Urgent corrections |
 | `docs/` | Documentation |
 | `test/` | Automated tests |
 | `refactor/` | Internal restructuring |
@@ -221,6 +260,7 @@ Use descriptive branch names with an appropriate prefix.
 | `ci/` | Continuous integration |
 | `build/` | Build configuration |
 | `security/` | Security improvements |
+| `spike/` | Time-boxed technical exploration |
 
 Examples:
 
@@ -236,10 +276,25 @@ ci/java-verification
 security/file-path-validation
 ```
 
-Use lowercase names and hyphens between words.
+Use lowercase English names and hyphens between words.
+
+The standard branch naming format is:
+
+```text
+<type>/<description>
+<type>/<issue-number>-<description>
+```
+
+Use a positive issue number when a relevant issue exists.
+Keep branch descriptions focused and meaningful.
 
 Avoid vague names such as `update`, `changes`, `new-feature`
 or `final-version`.
+
+Never include secrets or confidential information in branch names.
+
+Exploratory spike branches are not automatically eligible for merging.
+Their results must be reviewed before implementation is approved.
 
 ## 9. Commit Conventions
 
@@ -298,10 +353,42 @@ Never include secrets or confidential information in commit messages.
 Breaking changes must be clearly documented using the Conventional
 Commits breaking-change notation when applicable.
 
+### 9.4. Commit Signing
+
+New contributor commits must be cryptographically signed.
+
+The initial maintainer signing configuration uses a dedicated
+SSH Ed25519 signing key and repository-local Git settings.
+
+Contributors must:
+
+- Protect private signing keys with appropriate access controls.
+- Never commit private keys or passphrases.
+- Verify signatures before publishing contributions.
+- Register the appropriate public signing key with GitHub.
+- Report suspected signing-key compromise promptly.
+
+SSH signing is independent of GitHub transport authentication.
+The initial repository uses HTTPS for GitHub communication.
+
+Historical initialization commits are preserved without rewriting.
+
+Local signature verification has been validated. GitHub verification
+of ordinary contributor commits and mandatory server-side signature
+enforcement remain subject to operational validation.
+
 ## 10. Pull Requests
 
-Once pull requests are available, each pull request should describe
-a focused and reviewable contribution.
+Each pull request must describe a focused and reviewable contribution.
+
+Use the repository pull request template located at:
+
+```text
+.github/pull_request_template.md
+```
+
+When the template is not automatically populated, use its contents
+manually to prepare the pull request description.
 
 ### 10.1. Pull Request Content
 
@@ -395,6 +482,16 @@ justified.
 Distinguish blocking problems from optional improvements.
 
 A successful automated build does not replace code review.
+
+During individual development, the maintainer performs a documented
+self-review before merging.
+
+Self-review must not be represented as independent approval.
+
+All required review conversations must be resolved before merging.
+
+Use squash merging for accepted contributions.
+Do not bypass branch protections to avoid review requirements.
 
 ## 12. Coding Standards
 
@@ -666,8 +763,11 @@ have been satisfied.
 
 - [ ] The changes have been reviewed.
 - [ ] Commit messages follow repository conventions.
+- [ ] New contributor commits have valid signatures.
 - [ ] Unrelated developer changes have been preserved.
 - [ ] Required approvals have been obtained.
+- [ ] Required review conversations have been resolved.
+- [ ] The contribution is ready for squash merging.
 
 Items that are not applicable or not yet verified must be
 identified explicitly.
