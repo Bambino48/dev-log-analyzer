@@ -277,10 +277,21 @@ The repository is currently being initialized.
 
 ```text
 dev-log-analyzer/
+├── .github/
+│   └── pull_request_template.md
+├── docs/
+│   └── learning/
+│       └── PROGRESS.md
 ├── .editorconfig
 ├── .gitattributes
 ├── .gitignore
-└── README.md
+├── AGENTS.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── NOTICE
+├── README.md
+└── SECURITY.md
 ```
 
 Additional source directories, configuration files and documentation
@@ -356,8 +367,9 @@ may be used in version-controlled examples.
 See [SECURITY.md](SECURITY.md) for the project's security policy,
 vulnerability reporting guidelines and security requirements.
 
-The private vulnerability reporting channel will be configured
-during the GitHub repository setup stage.
+GitHub private vulnerability reporting is enabled for the repository.
+Use the reporting process defined in SECURITY.md for confidential
+vulnerability disclosures.
 
 ## Engineering Practices
 
@@ -378,19 +390,29 @@ The project emphasizes:
 
 ### Version Control
 
-The project adopts GitHub Flow as its intended branching strategy.
+The project adopts GitHub Flow as its branching strategy.
+
+The main branch is protected by an active GitHub Repository Ruleset.
+Contributions follow a pull request-based workflow with squash merging
+and no permanent bypass actors.
 
 ```text
 main
   |
-  +-- feature branch
+  +-- temporary development branch
          |
          +-- implementation
          +-- validation
+         +-- signed commits
+         +-- branch publication
          +-- pull request
          +-- review
-         +-- merge into main
+         +-- squash merge into main
 ```
+
+The initial branch protection configuration has been verified.
+Operational verification of the complete contribution workflow
+is in progress.
 
 ### Commit Conventions
 
@@ -407,8 +429,18 @@ refactor: simplify analysis pipeline
 chore: configure development tooling
 ```
 
-These examples illustrate the intended convention and do not represent
-existing commits.
+These examples illustrate the commit convention.
+
+New contributor commits must be cryptographically signed.
+The initial maintainer configuration uses SSH Ed25519 signing.
+
+Local signature verification has been validated. Remote verification
+and mandatory server-side signature enforcement remain subject
+to operational validation.
+
+Historical initialization commits are preserved without rewriting.
+
+See CONTRIBUTING.md for the contribution and signing requirements.
 
 ### Versioning
 
@@ -445,8 +477,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 AI-assisted contributions must also respect the repository-level
 instructions defined in [AGENTS.md](AGENTS.md).
 
-The collaborative GitHub workflow will become operational once the
-remote repository has been configured.
+The remote repository and its initial branch protection rules are
+configured.
+
+Contributors must use temporary branches, follow the pull request
+template when available and comply with CONTRIBUTING.md.
+
+Automated quality gates will be introduced progressively as their
+prerequisites become available.
 
 ## License
 

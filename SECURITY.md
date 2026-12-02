@@ -67,16 +67,26 @@ Do not publish sensitive vulnerability details through:
 - Social media.
 - Publicly accessible documents.
 
-The preferred reporting mechanism will be GitHub Private
-Vulnerability Reporting once the remote repository has been
-configured and the feature has been enabled.
+GitHub Private Vulnerability Reporting is enabled for the
+DevLogAnalyzer repository and is the preferred mechanism for
+confidential vulnerability disclosures.
 
-Until a verified reporting channel is available, request a private
-communication channel from the project maintainer without disclosing
+To submit a private vulnerability report:
+
+1. Open the official DevLogAnalyzer GitHub repository.
+2. Navigate to the repository's Security section.
+3. Open the security advisories area.
+4. Select the private vulnerability reporting option.
+5. Provide the relevant information described in section 4.1.
+6. Submit the report privately and use the resulting confidential
+   conversation for subsequent communication.
+
+If the private reporting feature is temporarily unavailable, request
+a secure communication channel from the maintainer without disclosing
 sensitive technical details publicly.
 
-The reporting mechanism must be reviewed before the project is
-published or made available for production use.
+The reporting mechanism must be periodically reviewed and verified
+before any production release.
 
 ### 4.1. Information to Include
 
