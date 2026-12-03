@@ -621,10 +621,12 @@ flowchart TD
     Read["Read bounded physical line"]
     Parse["Parse line"]
     Valid{"Valid event?"}
+    Mode{"Search operation?"}
+    ProtectSearch["Protect message before keyword matching"]
     Match{"Matches criteria?"}
     Count["Increment match counter"]
     Limit{"Display capacity available?"}
-    Protect["Sanitize and redact output"]
+    ProtectOutput["Ensure protected output representation"]
     Sink["Emit protected event"]
     Next["Continue processing"]
     Summary["Return match summary"]
@@ -633,17 +635,32 @@ flowchart TD
     Read --> Parse
     Parse --> Valid
     Valid -->|No| Next
-    Valid -->|Yes| Match
+    Valid -->|Yes| Mode
+    Mode -->|Yes| ProtectSearch
+    ProtectSearch --> Match
+    Mode -->|No| Match
     Match -->|No| Next
     Match -->|Yes| Count
     Count --> Limit
-    Limit -->|Yes| Protect
-    Protect --> Sink
+    Limit -->|Yes| ProtectOutput
+    ProtectOutput --> Sink
     Sink --> Next
     Limit -->|No| Next
     Next -->|More lines| Read
     Next -->|End of input| Summary
 ```
+
+Keyword search must evaluate protected message
+representations in accordance with MIT-020.
+
+Severity and timestamp filtering may evaluate structured
+event metadata without inspecting raw message content.
+
+All displayed events must cross the protected output
+boundary.
+
+Previously protected messages should be reused to avoid
+unnecessary repeated protection processing.
 
 Search and filter operations must preserve source order.
 
@@ -1005,6 +1022,7 @@ completion or operational security effectiveness.
 
 ## 30. Revision History
 
-| Version | Date       | Description                               |
-| ------- | ---------- | ----------------------------------------- |
-| 1.0     | 2026-12-03 | Initial approved V1 software architecture |
+| Version | Date       | Description                                                |
+| ------- | ---------- | ---------------------------------------------------------- |
+| 1.0     | 2026-12-03 | Initial approved V1 software architecture                  |
+| 1.1     | 2026-12-03 | Align search processing flow with security control MIT-020 |

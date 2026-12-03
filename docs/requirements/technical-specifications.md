@@ -705,6 +705,18 @@ Case-insensitive matching must be locale-independent.
 
 Input data must not be modified to perform comparisons.
 
+Keyword matching must operate on protected message
+representations.
+
+Sanitization and sensitive data redaction must occur
+before keyword matching, including when the display
+limit has already been reached.
+
+Recognized raw sensitive values must not be used
+as searchable message content.
+
+This policy implements security control MIT-020.
+
 ### 13.3. Result Processing
 
 Matching events must be sanitized and redacted before
@@ -1218,6 +1230,7 @@ completion, performance compliance or security effectiveness.
 
 ## 28. Revision History
 
-| Version | Date       | Description                                  |
-| ------- | ---------- | -------------------------------------------- |
-| 1.0     | 2026-12-03 | Initial approved V1 technical specifications |
+| Version | Date       | Description                                   |
+| ------- | ---------- | --------------------------------------------- |
+| 1.0     | 2026-12-03 | Initial approved V1 technical specifications  |
+| 1.1     | 2026-12-03 | Establish protected-message search processing |

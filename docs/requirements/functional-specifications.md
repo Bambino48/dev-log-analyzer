@@ -193,7 +193,10 @@ devlog search application.log --keyword "Timeout" --case-sensitive
 
 Expected behavior:
 
-- Search valid event messages.
+- Search protected representations of valid event messages.
+- Apply sanitization and sensitive data redaction before
+  keyword matching.
+- Do not match keywords against recognized raw sensitive values.
 - Treat the keyword as literal text.
 - Perform case-insensitive matching by default.
 - Support explicit case-sensitive matching.
@@ -357,7 +360,7 @@ Main flow:
 
 1. The user supplies a literal search keyword.
 2. The application validates the keyword.
-3. Valid event messages are examined incrementally.
+3. Valid event messages are protected and examined incrementally.
 4. Matching events are selected.
 5. Sanitized and redacted results are displayed.
 6. The matching event count is reported.
@@ -822,6 +825,7 @@ has been implemented or that its runtime behavior is verified.
 
 ## 19. Revision History
 
-| Version | Date       | Description                                   |
-| ------- | ---------- | --------------------------------------------- |
-| 1.0     | 2026-12-03 | Initial approved V1 functional specifications |
+| Version | Date       | Description                                        |
+| ------- | ---------- | -------------------------------------------------- |
+| 1.0     | 2026-12-03 | Initial approved V1 functional specifications      |
+| 1.1     | 2026-12-03 | Align keyword search with security control MIT-020 |
