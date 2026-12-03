@@ -68,20 +68,20 @@ release numbers.
 ## 4. Current Development State
 
 | Property | Current state |
-| -------- | ------------- |
+| --- | --- |
 | Active version | V1 |
-| Active phase | A - Professional initialization |
-| Active roadmap step | 09 |
-| Active substep | 09-O - Documentary closure |
-| Last completed roadmap step | 08 |
-| Completed roadmap steps | 8/225 |
-| Completed V1 steps | 8/50 |
-| Completed phase A steps | 8/10 |
-| Global roadmap completion | 3.56% |
-| Local Git repository | Initialized |
-| Active Git branch | main (last verified checkpoint) |
-| Git commits | 5 on main (before this closure update) |
-| Remote repository | Public; main synchronized at checkpoint |
+| Active phase | B - Software Engineering Design |
+| Active roadmap step | 16 |
+| Active substep | 16-C - Consolidation and integration |
+| Last completed roadmap step | 15 |
+| Completed roadmap steps | 15/225 |
+| Completed V1 steps | 15/50 |
+| Completed phase A steps | 10/10 |
+| Completed phase B steps | 5/6 |
+| Global roadmap completion | 6.67% |
+| Active Git branch | docs/8-testing-strategy |
+| Last integrated main commit | `b38ef51c7a2d69a5ec75616b0dfd41b6d92544fc` |
+| Remote repository | Public; main synchronized after PR #19 |
 | GitHub plan target | Free only |
 | Published releases | 0 |
 | Application source code | Not introduced |
@@ -90,21 +90,15 @@ release numbers.
 | CI/CD pipeline | Not configured |
 | Production deployment | Not available |
 
-Steps 01 through 08 are completed. Step 09 missions A through M are
-completed. Mission N is partially performed; remaining experiments are
-deferred by the maintainer. Mission O is the current documentary closure.
+Steps 01-15 are complete within their recorded scopes. Step 16 has
+approved testing documents and successful structural checks; its
+integration and milestone closure are pending. See section 22 for
+historical evidence and remaining limitations.
 
-Pull request #1 was merged on 2026-12-02. The local and remote main
-references were synchronized, temporary branches and stale tracking
-references were removed, and the final repository verification passed
-23/23 checks.
-
-After this closure update is reviewed, committed through a pull request,
-merged and synchronized, step 09 is complete within the reduced scope:
-9/225 (4%), V1 9/50 (18%), Phase A 9/10 (90%). Step 10 is next.
-No publication of this closure update is claimed yet.
-
-The separate AI agent supervision learning exercise remains deferred.
+After review, signed contribution, squash merge and synchronization of
+this update, step 16 may be closed: 16/225 (7.11%), V1 16/50 (32%),
+Phase B 6/6 (100%). This is a conditional target, not an observed result.
+The separate AI agent supervision exercise remains deferred.
 
 ## 5. Development Status Model
 
@@ -222,8 +216,8 @@ architectural or functional requirement justifies a change.
 
 The identifiers in this table are progress-tracking identifiers.
 
-Formal architecture decision records will be introduced during
-the architecture documentation stages.
+Formal architecture decisions ADR-001 and ADR-002 are now accepted.
+See section 22 for the V1 design checkpoint.
 
 ## 8. Planned Technology Direction
 
@@ -260,8 +254,8 @@ providers remain subject to technical evaluation.
 | 06   | Create the first validated commit                       | COMPLETED |
 | 07   | Create the remote GitHub repository                     | COMPLETED |
 | 08   | Associate and synchronize local and remote repositories | COMPLETED |
-| 09   | Establish the GitHub development workflow               | IN_PROGRESS (closure) |
-| 10   | Organize project backlog, issues and milestones         | PLANNED   |
+| 09   | Establish the GitHub development workflow               | COMPLETED (reduced scope) |
+| 10   | Organize project backlog, issues and milestones         | COMPLETED |
 
 ### 9.1. Step 01 - Development Environment Audit
 
@@ -811,14 +805,14 @@ The step 07 configuration checks (12/12) and security baseline controls
 (14/14) are complementary evidence, not additional acceptance criteria.
 Step 08 technical acceptance and documentary synchronization are
 complete. Complementary evidence is recorded separately in section 22.
-Step 09 technical workflow is operational; documentary closure remains
-pending. Mission N experiments are explicitly deferred. See section 22
-for the final recorded workflow evidence, not application test coverage.
+Step 09 is closed within its reduced scope. Mission N experiments remain
+deferred. Subsequent design evidence is recorded in section 22; none
+of these documentary checks represents application test coverage.
 
 ## 12. Current Repository Structure
 
-The following structure reflects main after the first contribution
-was merged and synchronized:
+The following structure reflects the initial contribution checkpoint.
+The subsequent design documents are listed in section 22.
 
 ```text
 dev-log-analyzer/
@@ -887,7 +881,7 @@ as OpenPGP-signed; independent local verification remains deferred.
 
 | Measure                           | Status  |
 | --------------------------------- | ------- |
-| Detailed threat model             | PLANNED |
+| Detailed threat model             | DOCUMENTED |
 | Secure file access                | PLANNED |
 | File size and line length limits  | PLANNED |
 | Secure parsing                    | PLANNED |
@@ -961,9 +955,9 @@ requirements or explicitly requested by the maintainer.
 | ID       | Decision                                    | Status  |
 | -------- | ------------------------------------------- | ------- |
 | PEND-001 | Remote repository visibility: PUBLIC        | RESOLVED |
-| PEND-002 | Detailed Java package architecture          | PENDING |
-| PEND-003 | Supported initial log formats               | PENDING |
-| PEND-004 | File-processing resource limits             | PENDING |
+| PEND-002 | Detailed Java package architecture          | RESOLVED (ADR-001/002) |
+| PEND-003 | Supported initial log formats               | RESOLVED (V1 specifications) |
+| PEND-004 | File-processing resource limits             | RESOLVED (verification pending) |
 | PEND-005 | Initial application dependencies            | PENDING |
 | PEND-006 | Test and quality-gate tooling configuration | PENDING |
 | PEND-007 | First software release number               | PENDING |
@@ -976,15 +970,8 @@ stage rather than through speculative implementation.
 
 ## 17. Upcoming Development Stages
 
-The remaining professional initialization sequence is:
-
-| Step | Objective                                   |
-| ---- | ------------------------------------------- |
-| 09   | Complete documentary closure; remaining protection experiments deferred |
-| 10   | Organize backlog, issues and milestones     |
-
-After phase A, the project will proceed to requirements,
-specifications, architecture and security analysis.
+Phase A is complete within its recorded scope. Remaining protection
+experiments are deferred. Phase B is awaiting step 16 integration.
 
 ### Phase B - Software Design
 
@@ -1101,40 +1088,32 @@ without duplicating sensitive or unnecessarily large logs.
 
 ## 21. Current Checkpoint
 
-Current activity: V1 / Phase A / Step 09-O (IN_PROGRESS)
+Current activity: V1 / Phase B / Step 16-C (IN_PROGRESS).
 
-Last verified repository snapshot, before this closure update:
+Last observed integrated main: `b38ef51c7a2d69a5ec75616b0dfd41b6d92544fc`.
+PR #19 merged at 2026-12-03 20:40:28 UTC; issue #7 closed. Main was
+fast-forwarded and clean before the current branch was created.
 
-- Branch: main; local, tracking and remote main:
-  `30523149e95d5fae71e31240030b638ded20262d`.
-- Tree: `c8a6ed6bdaa33ddc899f588872b94dde58bff08f`.
-- Five main commits, twelve tracked files, clean working tree, 0/0 divergence.
-- Pull request #1 merged; temporary local and remote branches removed.
-- Final repository verification: 23/23 checks passed.
-- Missions A through M completed; N partially performed, remainder deferred.
-- Step 09-O documentary closure pending; roadmap progress remains 8/225.
-
-Remote repository: https://github.com/Bambino48/dev-log-analyzer
-Visibility: PUBLIC. Default branch: main. GitHub Free only.
+Current branch: `docs/8-testing-strategy`. Issue #8 is the active issue.
+The two new testing documents are approved; 23/23 initial structural
+checks passed. Four existing design documents have locally verified
+version and revision metadata. No commit of this contribution is claimed.
 
 ### Next Activity
 
-Review and install this update on a temporary documentation branch.
-Create a signed commit, publish the branch, review the pull request,
-squash merge and synchronize main. After successful closure, advance to
-step 10 - Backlog, Issues and Milestones (9/225, 4%; V1 18%; Phase A 90%).
+Review the updated progress document and the current design changes.
+Confirm the priority summary and MIT-020 semantic consistency, stage
+only the intended files, create a signed commit, publish and review a
+pull request closing issue #8, squash merge and synchronize main.
+Confirm milestone V1-M01 closure conditions. Then begin step 17,
+Maven project initialization, using project-specific Java 21 configuration.
 
 ### Authorization Boundary
 
-The maintainer authorized the reduced workflow scope and deferred
-the experimental laboratory. Do not create it or change subscription
-or ruleset settings for this closure. No history rewrite, force push,
-or administrative bypass. Keep Sourcery AI suspended. Review changes
-before publication. Preserve the historical record in section 22.
-
-Use concise, outcome-oriented validation. Do not repeat completed
-audits without new evidence. Update progress at meaningful milestones.
-The separate AI agent supervision learning exercise remains deferred.
+Guided development remains the default. No force push, history rewrite,
+administrative bypass, paid service, or unauthorized repository mutation.
+Keep Sourcery suspended; outstanding repository security tasks remain
+recorded in sections 14, 15 and 22. Use concise targeted verification.
 
 ---
 
@@ -2084,3 +2063,150 @@ and security-by-design approach are retained.
 Closure condition: review, signed documentary commit, pull request,
 squash merge and synchronization of this update. Once observed, step 09
 is completed within the reduced scope and step 10 may begin.
+
+### 2026-12-03 - Professional Initialization and Software Design Checkpoint
+
+Checkpoint: CHECKPOINT-016-C.2 / DEVLOG-PROGRESS-001.
+
+#### Steps 09 and 10 - Workflow closure and backlog
+
+PR #2 completed the step 09 documentary closure, merged on 2026-12-03
+at 00:08:56 UTC. The synchronized main reference was
+`337b15e61a3d004a1dfecd05817872505393c437`. Step 09 is completed within
+its reduced scope; deferred protection experiments are not passed tests.
+
+Step 10 established 25 labels (10 existing and 15 new), seven milestones,
+and 12 initial issues for steps 11-22. GitHub Project #3, DevLogAnalyzer - V1,
+was created with Backlog, Ready, In Progress, In Review and Done columns.
+Issue status synchronization was disabled; subsequent manual card moves
+have not been confirmed. The first two milestones contain issues for
+steps 11-16 (Software Design) and 17-22 (Java Foundation).
+
+| Step | Issue | Deliverable | Status |
+| --- | --- | --- | --- |
+| 11 | #3 | Requirements | COMPLETED |
+| 12 | #4 | Functional specifications | COMPLETED |
+| 13 | #5 | Technical specifications | COMPLETED |
+| 14 | #6 | Software architecture | COMPLETED (maintainer confirmation) |
+| 15 | #7 | Threat model and security controls | COMPLETED |
+| 16 | #8 | Testing strategy and traceability | IN_PROGRESS |
+| 17 | #9 | Maven initialization | PLANNED |
+| 18 | #10 | Dependencies and Maven Wrapper | PLANNED |
+| 19 | #11 | Java package structure | PLANNED |
+| 20 | #12 | Code quality | PLANNED |
+| 21 | #13 | Automated Java tests | PLANNED |
+| 22 | #14 | Continuous integration | PLANNED |
+
+#### Design integration evidence
+
+| Step | PR | Integrated main reference | Evidence |
+| --- | --- | --- | --- |
+| 11 | #15 | `a85578bb3245f36f3f04e30c78d8e6106945258c` | 18 FR, 12 NFR; issue #3 closed |
+| 12 | #16 | `7d63e1b4a6333528692a368f33875722ea4e4b25` | 10 use cases, 12 business rules, 10 scenarios; 18 unique FR mappings; issue #4 closed |
+| 13 | #17 | `2e0097e2b5e8fbd3138d8e0a42662056bded03ed` | 11/11 structural checks; issue #5 closed |
+| 14 | #18 | `7db0822` | 14/14 structural checks; signed contribution `f21a4e3`; closure confirmed by maintainer |
+| 15 | #19 | `b38ef51c7a2d69a5ec75616b0dfd41b6d92544fc` | 16/16 structural checks; signed contribution `5948d3b`; issue #7 closed |
+| 16 | Pending | Not integrated | 23/23 initial structural checks; both testing documents approved |
+
+The short step 14 reference was subsequently observed as the previous
+main reference during the step 15 fetch. Exact step 14 merge metadata,
+issue closure and Mermaid rendering were not independently confirmed.
+Step 15 merged at 20:40:28 UTC; the tree comparison against the candidate
+returned exit 0. Temporary branch retirement and tracking cleanup succeeded.
+Local SSH signature checks succeeded for design contribution commits;
+independent verification of later squash signatures is not claimed.
+
+#### Design deliverables
+
+| File | State at checkpoint |
+| --- | --- |
+| docs/requirements/requirements.md | Revised locally to 1.1 |
+| docs/requirements/functional-specifications.md | Revised locally to 1.1 |
+| docs/requirements/technical-specifications.md | Revised locally to 1.1 |
+| docs/architecture/overview.md | Revised locally to 1.1 |
+| docs/architecture/decisions/ADR-001-architecture-style.md | Accepted and integrated |
+| docs/architecture/decisions/ADR-002-dependency-direction.md | Accepted and integrated |
+| docs/security/threat-model.md | Approved and integrated |
+| docs/security/security-controls.md | Approved and integrated |
+| docs/testing/testing-strategy.md | Approved locally; pending integration |
+| docs/testing/traceability-matrix.md | Approved locally; pending integration |
+
+#### V1 engineering baseline
+
+- Java 21 LTS, Maven Wrapper, single Maven module; project-specific Java
+  selection. No global Java configuration change is required.
+- Coordinates: `io.github.bambino48:dev-log-analyzer`; root package
+  `io.github.bambino48.devloganalyzer`.
+- Pragmatic hexagonal architecture, inward dependencies, framework-free
+  domain and application, explicit composition root and manual wiring.
+- Picocli for CLI; Jackson conditional on optional JSON export.
+- Local plain-text logs with strict UTF-8, LF/CRLF, strict local timestamps,
+  supported severity enum, incremental reading and controlled parse outcomes.
+- Limits: 100 MiB input, 16384 UTF-16 units per physical line, 256-unit
+  keyword, 1000 displayed search/filter events, 10000 recurring groups,
+  16 MiB retained recurring message data, one input file. Reference JVM
+  heap 256 MiB is a test target, not a process-memory guarantee.
+- 15 Must and 3 Should functional requirements; optional time filtering,
+  recurring error analysis and JSON export. 12 non-functional requirements.
+- Source preservation, exclusive output creation, bounded processing,
+  protected message representations and controlled exit codes 0-6.
+- MIT-020 requires protected-message search and protected recurring keys;
+  raw recognized secrets must not be used for keyword matching.
+
+#### Security and quality baseline
+
+Threat model: 10 assets, six trust boundaries, 12 attack surfaces,
+22 threats (five critical, 15 high, two medium), 13 abuse cases and
+nine residual risks. Twenty mitigations and twenty verification obligations
+are planned, not implemented or verified. Redaction has six recognition
+categories and ten rules; pattern-based recognition is not comprehensive.
+Filesystem races, unrecognized secrets, provenance and output inference
+remain limitations. No residual risk is automatically accepted.
+
+Testing documents define 18 functional and 12 non-functional verification
+obligations, 10 functional and 20 technical acceptance scenarios, 10 domain
+invariants, 12 dependency rules, 12 end-to-end scenarios, six performance
+checks and 12 release gates. JUnit Jupiter, Surefire, JaCoCo and GitHub
+Actions are selected; Failsafe applies when integration tests are configured.
+ArchUnit and Mockito are conditional; JMH is primarily for V2.
+Proposed release coverage targets submitted for approval: overall 80/70,
+domain 90/85, application 85/80, security 90/85 (line/branch percentages).
+The testing document status is Approved; the exact edited coverage wording
+has not been independently checked. The 120-second reference performance
+timeout remains provisional. Zero Java application tests have been executed;
+coverage is not applicable and no application security control is verified.
+
+#### Findings and remaining obligations
+
+| Reference | Disposition |
+| --- | --- |
+| FUNC-FIND-001 | Resolved: whitespace-tolerant FR mapping check returned 18 unique IDs |
+| DOC-FIND-010 | Local correction verified: four documents have version 1.1 and one matching revision each; integration pending |
+| DOC-FIND-011 | Individual priority counts verified 15 Must / 3 Should; summary table content still to confirm |
+| SEC-DES-001 | MIT-020 changes integrated in PR #19; semantic consistency across specifications still to confirm |
+| SEC-DES-002 | Secret recognition limits documented |
+| SEC-DES-003 | Filesystem race exposure requires implementation verification |
+| SEC-DES-004 | Operational protection effectiveness not verified |
+| DOC-OBS-016 | Confirm approval wording, Mermaid rendering and traceability semantics; structural counts alone are insufficient |
+
+All earlier open and deferred items remain in sections 14 and 15, including
+signing-key backup and recovery, independent OpenPGP verification,
+third-party app review, account 2FA verification, ruleset parameter review,
+remaining operational protection experiments and step 22 CI enforcement.
+
+#### Closure condition and next phase
+
+Step 16 local checks: 23/23 initial structural checks; version and revision
+metadata verified for four files; priority row counts 15 and 3; both testing
+document approval markers confirmed; tracked diff check reported no errors.
+At the observed checkpoint four existing files were modified and two new
+testing documents were untracked. The progress update is an additional
+intended file. No publication of these changes is claimed.
+
+After targeted review, signed commit, pull request closing issue #8,
+squash integration and synchronization, the roadmap can advance to 16/225
+(7.11%), V1 16/50 (32%) and Phase B 6/6. Check the actual issue and milestone
+states before recording their closure. Begin phase C at step 17 using
+Java 21; introduce Maven configuration and implementation incrementally.
+No application source, Maven build, CI pipeline, release or deployment is
+introduced by this documentary checkpoint.

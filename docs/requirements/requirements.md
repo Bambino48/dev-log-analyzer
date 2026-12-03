@@ -6,7 +6,7 @@
 | ------------------- | -------------- |
 | Project             | DevLogAnalyzer |
 | Development version | V1             |
-| Document version    | 1.0            |
+| Document version    | 1.1            |
 | Roadmap step        | 11             |
 | Related issue       | #3             |
 | Status              | Approved       |
@@ -121,8 +121,8 @@ enhancements.
 
 | Priority | Count |
 | -------- | ----: |
-| Must     |    14 |
-| Should   |     4 |
+| Must     |    15 |
+| Should   |     3 |
 | Could    |     0 |
 | Total    |    18 |
 
@@ -314,6 +314,7 @@ development stage.
 
 ## 18. Revision History
 
-| Version | Date       | Description                               |
-| ------- | ---------- | ----------------------------------------- |
-| 1.0     | 2026-12-03 | Initial approved V1 software requirements |
+| Version | Date       | Description                                     |
+| ------- | ---------- | ----------------------------------------------- |
+| 1.0     | 2026-12-03 | Initial approved V1 software requirements       |
+| 1.1     | 2026-12-03 | Correct functional requirement priority summary |
