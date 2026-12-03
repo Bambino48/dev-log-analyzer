@@ -6,7 +6,7 @@
 | ------------------- | -------------- |
 | Project             | DevLogAnalyzer |
 | Development version | V1             |
-| Document version    | 1.0            |
+| Document version    | 1.1            |
 | Roadmap step        | 12             |
 | Related issue       | #4             |
 | Status              | Approved       |
