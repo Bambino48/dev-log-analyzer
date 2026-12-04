@@ -58,16 +58,45 @@
         <application.mainClass>io.github.bambino48.devloganalyzer.bootstrap.DevLogApplication</application.mainClass>
 
         <!-- Build plugin versions -->
-        <maven-clean-plugin.version>3.4.1</maven-clean-plugin.version>
-        <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
-        <maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
-        <maven-surefire-plugin.version>3.5.3</maven-surefire-plugin.version>
-        <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
-        <maven-enforcer-plugin.version>3.5.0</maven-enforcer-plugin.version>
+        <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
+        <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+        <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+        <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+        <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
+        <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
+        <maven-site-plugin.version>3.22.0</maven-site-plugin.version>
+
+        <!-- Application dependency versions -->
+        <picocli.version>4.7.7</picocli.version>
+
+        <!-- Test dependency versions -->
+        <junit-jupiter.version>6.1.3</junit-jupiter.version>
+
+        <!-- Build dependency security overrides -->
+        <plexus-utils.clean.version>4.0.3</plexus-utils.clean.version>
+        <plexus-utils.resources.version>3.6.2</plexus-utils.resources.version>
 
         <!-- Reproducible build configuration -->
         <project.build.outputTimestamp>2026-12-03T00:00:00Z</project.build.outputTimestamp>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>info.picocli</groupId>
+            <artifactId>picocli</artifactId>
+            <version>${picocli.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit-jupiter.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 
     <build>
         <resources>
@@ -88,17 +117,57 @@
             </resource>
         </resources>
 
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>${maven-install-plugin.version}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-deploy-plugin</artifactId>
+                    <version>${maven-deploy-plugin.version}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-site-plugin</artifactId>
+                    <version>${maven-site-plugin.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-clean-plugin</artifactId>
                 <version>${maven-clean-plugin.version}</version>
+
+                <dependencies>
+                    <!-- Security override: GHSA-6fmv-xxpf-w3cw -->
+                    <dependency>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-utils</artifactId>
+                        <version>${plexus-utils.clean.version}</version>
+                    </dependency>
+                </dependencies>
             </plugin>
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
                 <version>${maven-resources-plugin.version}</version>
+
+                <dependencies>
+                    <!-- Security override: GHSA-6fmv-xxpf-w3cw -->
+                    <dependency>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-utils</artifactId>
+                        <version>${plexus-utils.resources.version}</version>
+                    </dependency>
+                </dependencies>
             </plugin>
 
             <plugin>
@@ -149,20 +218,48 @@
 
                         <configuration>
                             <rules>
+                                <!-- Java runtime requirements -->
                                 <requireJavaVersion>
                                     <version>[21,22)</version>
-                                    <message>
-                                        DevLogAnalyzer requires Java 21.
-                                    </message>
+                                    <message>DevLogAnalyzer requires Java 21.</message>
                                 </requireJavaVersion>
 
+                                <!-- Maven runtime requirements -->
                                 <requireMavenVersion>
                                     <version>[3.9,4.0.0)</version>
-                                    <message>
-                                        DevLogAnalyzer requires Maven 3.9 or
-                                        newer within the Maven 3 series.
-                                    </message>
+                                    <message>DevLogAnalyzer requires Maven 3.9 or newer within the 3.x series.</message>
                                 </requireMavenVersion>
+
+                                <!-- External snapshot dependency policy -->
+                                <requireReleaseDeps>
+                                    <searchTransitive>true</searchTransitive>
+                                    <onlyWhenRelease>false</onlyWhenRelease>
+                                    <message>External SNAPSHOT dependencies are prohibited.</message>
+                                </requireReleaseDeps>
+
+                                <!-- Dependency version stability -->
+                                <banDynamicVersions>
+                                    <allowSnapshots>false</allowSnapshots>
+                                    <allowRelease>false</allowRelease>
+                                    <allowLatest>false</allowLatest>
+                                    <allowRanges>false</allowRanges>
+                                    <allowRangesWithIdenticalBounds>false</allowRangesWithIdenticalBounds>
+                                </banDynamicVersions>
+
+                                <!-- Dependency consistency -->
+                                <dependencyConvergence />
+
+                                <banDuplicatePomDependencyVersions />
+
+                                <!-- Build plugin version governance -->
+                                <requirePluginVersions>
+                                    <banLatest>true</banLatest>
+                                    <banRelease>true</banRelease>
+                                    <banSnapshots>true</banSnapshots>
+                                    <banTimestamps>true</banTimestamps>
+                                    <banMavenDefaults>true</banMavenDefaults>
+                                    <phases>clean,verify</phases>
+                                </requirePluginVersions>
                             </rules>
 
                             <fail>true</fail>
