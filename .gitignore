@@ -23,7 +23,7 @@ replay_pid*
 
 target/
 build/
-out/
+/out/
 .mvn/timing.properties
 
 # Keep Maven Wrapper files available for version control.
