@@ -685,26 +685,89 @@ logs to unauthorized external AI services.
 
 ## 18. Quality Gates
 
-The project will progressively introduce automated quality gates.
+The initial automated build quality gates are operational.
 
-Planned validation mechanisms include:
+The detailed quality policy is defined in
+[Code Quality and Build Governance](docs/quality/code-quality.md).
 
-| Quality gate | Purpose |
-|---|---|
-| Compilation | Verify source code validity |
-| Unit testing | Verify isolated behavior |
-| Integration testing | Verify component interactions |
-| Static analysis | Identify potential defects |
-| Dependency analysis | Identify vulnerable dependencies |
-| Secret scanning | Detect accidentally exposed secrets |
-| Code review | Evaluate engineering quality |
-| Documentation review | Verify technical consistency |
+### 18.1. Operational Quality Controls
 
-Quality gates become mandatory when they have been formally
-introduced into the project workflow.
+| Quality gate         | Tool           | Maven phase |
+| -------------------- | -------------- | ----------- |
+| Build governance     | Maven Enforcer | validate    |
+| Source formatting    | Spotless       | validate    |
+| Coding conventions   | Checkstyle     | validate    |
+| Java compilation     | Maven Compiler | compile     |
+| Source code analysis | PMD CLI        | verify      |
+| Bytecode analysis    | SpotBugs       | verify      |
 
-Do not claim that a quality gate is operational before its
-configuration has been validated.
+The configured quality controls must not be bypassed.
+
+### 18.2. Mandatory Local Verification
+
+Before submitting a pull request affecting Java sources, Maven
+configuration, or quality tooling, run the complete verification.
+
+Windows PowerShell:
+
+    .\mvnw.cmd --batch-mode --no-transfer-progress --strict-checksums clean verify
+
+Linux:
+
+    ./mvnw --batch-mode --no-transfer-progress --strict-checksums clean verify
+
+Use the offline option only when the required dependencies are
+already available in the local cache.
+
+Resolve applicable violations before requesting a pull request
+review.
+
+A successful package phase alone does not establish successful
+quality verification.
+
+### 18.3. Additional Quality Controls
+
+The following controls will be introduced or strengthened according
+to the project roadmap:
+
+- Automated application tests.
+- Code coverage enforcement.
+- Architecture verification.
+- Additional security analysis.
+- Continuous integration.
+- Automated cross-platform verification.
+
+Do not claim that a planned control is operational before its
+configuration and behavior have been verified.
+
+Dependency security review and secret scanning requirements remain
+applicable according to the project security policy.
+
+Automated enforcement of these controls must not be claimed beyond
+the verified capabilities of the repository and build environment.
+
+Human review remains required according to the documented
+contribution workflow.
+
+### 18.4. Security and Exceptions
+
+Do not disable configured quality gates or introduce broad
+analysis exclusions merely to obtain a successful build.
+
+Any proposed exception requires documented technical justification
+and maintainer approval.
+
+Security-related dependency overrides must be preserved until their
+removal or replacement has been justified and validated.
+
+Do not execute the Maven Site lifecycle or enable it in project
+workflows while its documented security restriction remains active.
+
+Generated reports, raw diagnostic logs, and local audit evidence
+must not be committed.
+
+A failed verification build must not be treated as a validated
+release artifact.
 
 ## 19. Documentation Requirements
 

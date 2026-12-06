@@ -332,7 +332,20 @@ The planned testing strategy includes:
 | Performance tests | Measure resource usage and execution behavior |
 | End-to-end tests | Validate complete application workflows |
 
-Testing tools and quality gates will be introduced progressively.
+The initial build quality toolchain is operational.
+
+Maven Enforcer, Spotless, Checkstyle, PMD, and SpotBugs are integrated
+into the Maven lifecycle.
+
+The complete quality verification is performed through the `verify`
+phase.
+
+Automated application tests and code coverage enforcement will be
+introduced progressively according to the project testing strategy.
+
+See [Code Quality and Build Governance](docs/quality/code-quality.md)
+for the configured tools, developer commands, validation evidence,
+and known limitations.
 
 No application-level test coverage or performance benchmark is
 currently claimed.
@@ -455,6 +468,10 @@ will be assigned when corresponding software releases are available.
 
 ## Documentation
 
+Available documentation:
+
+- [Code Quality and Build Governance](docs/quality/code-quality.md)
+
 Project documentation will be expanded progressively to include:
 
 - Functional requirements.
@@ -483,8 +500,14 @@ configured.
 Contributors must use temporary branches, follow the pull request
 template when available and comply with CONTRIBUTING.md.
 
-Automated quality gates will be introduced progressively as their
-prerequisites become available.
+The initial automated build quality gates are operational.
+
+Contributors must satisfy the applicable Maven verification controls
+and follow the requirements defined in
+[Code Quality and Build Governance](docs/quality/code-quality.md).
+
+Additional application testing, coverage, and continuous integration
+controls will be introduced according to the development roadmap.
 
 ## License
 
