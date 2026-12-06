@@ -5,35 +5,33 @@ import java.util.Objects;
 /**
  * Represents an unparsed physical line from a log source.
  *
- * <p>The content is untrusted and may contain sensitive data.
- * Empty and blank lines are permitted at this processing stage.</p>
+ * <p>
+ * The content is untrusted and may contain sensitive data. Empty and blank lines are permitted at this processing
+ * stage.
+ * </p>
  *
- * @param lineNumber the physical line number
- * @param content the original line content
+ * @param lineNumber
+ *            the physical line number
+ * @param content
+ *            the original line content
  */
-public record RawLogLine(
-        long lineNumber,
-        String content
-) {
+public record RawLogLine(long lineNumber, String content) {
 
     /**
      * Validates the structural invariants of a raw log line.
      *
-     * @throws IllegalArgumentException if the line number is not positive
-     * @throws NullPointerException if the content is null
+     * @throws IllegalArgumentException
+     *             if the line number is not positive
+     * @throws NullPointerException
+     *             if the content is null
      */
     public RawLogLine {
 
         if (lineNumber <= 0L) {
-            throw new IllegalArgumentException(
-                    "Line number must be positive."
-            );
+            throw new IllegalArgumentException("Line number must be positive.");
         }
 
-        Objects.requireNonNull(
-                content,
-                "Line content must not be null."
-        );
+        Objects.requireNonNull(content, "Line content must not be null.");
     }
 
     /**
@@ -43,7 +41,6 @@ public record RawLogLine(
      */
     @Override
     public String toString() {
-        return "RawLogLine[lineNumber=" + lineNumber
-                + ", content=[REDACTED]]";
+        return "RawLogLine[lineNumber=" + lineNumber + ", content=[REDACTED]]";
     }
 }

@@ -9,27 +9,28 @@ import java.util.Objects;
  * Represents the immutable statistical result of a log analysis.
  *
  * <p>
- * All counters are non-negative and must satisfy the consistency invariants of
- * the domain.</p>
+ * All counters are non-negative and must satisfy the consistency invariants of the domain.
+ * </p>
  *
- * @param totalLines the total number of physical lines
- * @param validEntries the number of valid log entries
- * @param malformedLines the number of malformed lines
- * @param severityCounts the occurrence count of each severity level
+ * @param totalLines
+ *            the total number of physical lines
+ * @param validEntries
+ *            the number of valid log entries
+ * @param malformedLines
+ *            the number of malformed lines
+ * @param severityCounts
+ *            the occurrence count of each severity level
  */
-public record AnalysisResult(
-        long totalLines,
-        long validEntries,
-        long malformedLines,
-        Map<LogLevel, Long> severityCounts
-        ) {
+public record AnalysisResult(long totalLines, long validEntries, long malformedLines,
+        Map<LogLevel, Long> severityCounts) {
 
     /**
      * Creates an analysis result and validates its invariants.
      *
-     * @throws IllegalArgumentException if counters are inconsistent, negative,
-     * or exceed their range
-     * @throws NullPointerException if a required value is null
+     * @throws IllegalArgumentException
+     *             if counters are inconsistent, negative, or exceed their range
+     * @throws NullPointerException
+     *             if a required value is null
      */
     public AnalysisResult {
 
@@ -37,21 +38,14 @@ public record AnalysisResult(
         requireNonNegative(validEntries, "Valid entries");
         requireNonNegative(malformedLines, "Malformed lines");
 
-        if (validEntries > totalLines
-                || malformedLines != totalLines - validEntries) {
+        if (validEntries > totalLines || malformedLines != totalLines - validEntries) {
 
-            throw new IllegalArgumentException(
-                    "Line counters are inconsistent."
-            );
+            throw new IllegalArgumentException("Line counters are inconsistent.");
         }
 
-        Objects.requireNonNull(
-                severityCounts,
-                "Severity counts must not be null."
-        );
+        Objects.requireNonNull(severityCounts, "Severity counts must not be null.");
 
-        EnumMap<LogLevel, Long> normalizedCounts
-                = new EnumMap<>(LogLevel.class);
+        EnumMap<LogLevel, Long> normalizedCounts = new EnumMap<>(LogLevel.class);
 
         for (LogLevel level : LogLevel.values()) {
             normalizedCounts.put(level, 0L);
@@ -59,15 +53,9 @@ public record AnalysisResult(
 
         for (Map.Entry<LogLevel, Long> entry : severityCounts.entrySet()) {
 
-            LogLevel level = Objects.requireNonNull(
-                    entry.getKey(),
-                    "Severity level must not be null."
-            );
+            LogLevel level = Objects.requireNonNull(entry.getKey(), "Severity level must not be null.");
 
-            Long count = Objects.requireNonNull(
-                    entry.getValue(),
-                    "Severity count must not be null."
-            );
+            Long count = Objects.requireNonNull(entry.getValue(), "Severity count must not be null.");
 
             requireNonNegative(count, "Severity count");
 
@@ -81,16 +69,11 @@ public record AnalysisResult(
                 severityTotal = Math.addExact(severityTotal, count);
             }
         } catch (ArithmeticException exception) {
-            throw new IllegalArgumentException(
-                    "Severity count total exceeds the supported range.",
-                    exception
-            );
+            throw new IllegalArgumentException("Severity count total exceeds the supported range.", exception);
         }
 
         if (severityTotal != validEntries) {
-            throw new IllegalArgumentException(
-                    "Severity counts must equal valid entries."
-            );
+            throw new IllegalArgumentException("Severity counts must equal valid entries.");
         }
 
         severityCounts = Collections.unmodifiableMap(normalizedCounts);
@@ -99,14 +82,12 @@ public record AnalysisResult(
     /**
      * Returns the occurrence count of a severity level.
      *
-     * @param level the severity level
+     * @param level
+     *            the severity level
      * @return the occurrence count
      */
     public long count(LogLevel level) {
-        Objects.requireNonNull(
-                level,
-                "Severity level must not be null."
-        );
+        Objects.requireNonNull(level, "Severity level must not be null.");
 
         return severityCounts.get(level);
     }
@@ -150,9 +131,7 @@ public record AnalysisResult(
     private static void requireNonNegative(long value, String name) {
 
         if (value < 0L) {
-            throw new IllegalArgumentException(
-                    name + " must not be negative."
-            );
+            throw new IllegalArgumentException(name + " must not be negative.");
         }
     }
 }

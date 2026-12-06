@@ -368,6 +368,46 @@ repository documentation unless explicitly instructed otherwise.
 
 Explanations addressed to the developer may be provided in French.
 
+### 9.4. Build Quality Governance
+
+Consult
+[Code Quality and Build Governance](docs/quality/code-quality.md)
+before proposing changes to Java sources, Maven configuration, or
+quality tools.
+
+Preserve the validated build quality gates:
+
+- Maven Enforcer.
+- Spotless.
+- Checkstyle.
+- PMD CLI.
+- SpotBugs.
+
+Use the complete Maven verification when execution is authorized
+and relevant to the requested task.
+
+Do not disable quality checks, weaken analysis rules, or introduce
+broad exclusions merely to obtain a successful build.
+
+Preserve security-related dependency overrides unless their removal
+or replacement has been explicitly justified and validated.
+
+Do not execute the Maven Site lifecycle while its documented
+security restriction remains active.
+
+Do not commit generated reports, raw diagnostic logs, or local
+audit evidence.
+
+Report executed quality checks, actual results, unexecuted checks,
+and remaining limitations accurately.
+
+Do not claim that application tests, coverage enforcement, or
+continuous integration controls are operational before they have
+been configured and verified.
+
+All execution, file modification, and publication operations remain
+subject to the authorization rules defined in this document.
+
 ## 10. Security by Design
 
 Security requirements must be considered from the beginning of each

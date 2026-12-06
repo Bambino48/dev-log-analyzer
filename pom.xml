@@ -68,6 +68,27 @@
         <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
         <maven-site-plugin.version>3.22.0</maven-site-plugin.version>
 
+        <!-- Code quality plugin versions -->
+        <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
+        <eclipse-formatter.version>4.41</eclipse-formatter.version>
+
+        <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
+        <checkstyle.version>14.5.0</checkstyle.version>
+
+        <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
+        <pmd.version>7.30.0</pmd.version>
+
+        <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
+        <spotbugs.version>4.10.5</spotbugs.version>
+
+        <!-- SpotBugs dependency security overrides -->
+        <spotbugs-snappy.version>0.5</spotbugs-snappy.version>
+
+        <!-- Checkstyle dependency security overrides -->
+        <checkstyle-plexus-utils.version>4.2.0</checkstyle-plexus-utils.version>
+        <checkstyle-commons-lang3.version>3.22.0</checkstyle-commons-lang3.version>
+        <checkstyle-snappy.version>0.5</checkstyle-snappy.version>
+
         <!-- Application dependency versions -->
         <picocli.version>4.7.7</picocli.version>
 
@@ -267,6 +288,246 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>${spotless-maven-plugin.version}</version>
+
+                <configuration>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                    <lineEndings>UNIX</lineEndings>
+
+                    <java>
+                        <includes>
+                            <include>src/main/java/**/*.java</include>
+                            <include>src/test/java/**/*.java</include>
+                        </includes>
+
+                        <eclipse>
+                            <version>${eclipse-formatter.version}</version>
+                            <file>${project.basedir}/config/quality/eclipse-formatter.xml</file>
+                            <sortMembersEnabled>false</sortMembersEnabled>
+                        </eclipse>
+
+                        <trimTrailingWhitespace />
+                        <endWithNewline />
+                    </java>
+                </configuration>
+
+                <executions>
+                    <execution>
+                        <id>enforce-java-formatting</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>${maven-checkstyle-plugin.version}</version>
+
+                <dependencies>
+                    <dependency>
+                        <groupId>com.puppycrawl.tools</groupId>
+                        <artifactId>checkstyle</artifactId>
+                        <version>${checkstyle.version}</version>
+                    </dependency>
+
+                    <!-- Security override: GHSA-6fmv-xxpf-w3cw -->
+                    <dependency>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-utils</artifactId>
+                        <version>${checkstyle-plexus-utils.version}</version>
+                    </dependency>
+
+                    <!-- Security override: GHSA-j288-q9x7-2f5v -->
+                    <dependency>
+                        <groupId>org.apache.commons</groupId>
+                        <artifactId>commons-lang3</artifactId>
+                        <version>${checkstyle-commons-lang3.version}</version>
+                    </dependency>
+
+                    <!-- Security override: GHSA-8wh2-6qhj-h7j9 -->
+                    <dependency>
+                        <groupId>org.iq80.snappy</groupId>
+                        <artifactId>snappy</artifactId>
+                        <version>${checkstyle-snappy.version}</version>
+                    </dependency>
+                </dependencies>
+
+                <configuration>
+                    <configLocation>${project.basedir}/config/quality/checkstyle.xml</configLocation>
+                    <inputEncoding>${project.build.sourceEncoding}</inputEncoding>
+
+                    <includeTestSourceDirectory>true</includeTestSourceDirectory>
+                    <includeResources>false</includeResources>
+                    <includeTestResources>false</includeTestResources>
+
+                    <consoleOutput>true</consoleOutput>
+                    <failOnViolation>true</failOnViolation>
+                    <violationSeverity>error</violationSeverity>
+                    <maxAllowedViolations>0</maxAllowedViolations>
+
+                    <outputFile>${project.build.directory}/checkstyle-result.xml</outputFile>
+                    <outputFileFormat>xml</outputFileFormat>
+                    <cacheFile>${project.build.directory}/checkstyle-cachefile</cacheFile>
+                </configuration>
+
+                <executions>
+                    <execution>
+                        <id>enforce-java-conventions</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>${exec-maven-plugin.version}</version>
+
+                <dependencies>
+                    <dependency>
+                        <groupId>net.sourceforge.pmd</groupId>
+                        <artifactId>pmd-cli</artifactId>
+                        <version>${pmd.version}</version>
+                        <exclusions>
+                            <exclusion>
+                                <groupId>net.sourceforge.pmd</groupId>
+                                <artifactId>pmd-designer</artifactId>
+                            </exclusion>
+                        </exclusions>
+                    </dependency>
+
+                    <dependency>
+                        <groupId>net.sourceforge.pmd</groupId>
+                        <artifactId>pmd-java</artifactId>
+                        <version>${pmd.version}</version>
+                    </dependency>
+                </dependencies>
+
+                <executions>
+                    <execution>
+                        <id>enforce-pmd-analysis</id>
+                        <phase>verify</phase>
+
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+
+                        <configuration>
+                            <executable>${java.home}/bin/java</executable>
+
+                            <workingDirectory>${project.basedir}</workingDirectory>
+
+                            <includePluginDependencies>true</includePluginDependencies>
+                            <includeProjectDependencies>true</includeProjectDependencies>
+                            <classpathScope>test</classpathScope>
+                            <longClasspath>false</longClasspath>
+                            <async>false</async>
+                            <timeout>120000</timeout>
+
+                            <arguments>
+                                <argument>-cp</argument>
+                                <classpath />
+
+                                <argument>net.sourceforge.pmd.cli.PmdCli</argument>
+
+                                <argument>check</argument>
+
+                                <argument>--dir</argument>
+                                <argument>${project.basedir}/src</argument>
+
+                                <argument>--rulesets</argument>
+                                <argument>${project.basedir}/config/quality/pmd-ruleset.xml</argument>
+
+                                <argument>--format</argument>
+                                <argument>xml</argument>
+
+                                <argument>--report-file</argument>
+                                <argument>${project.build.directory}/pmd.xml</argument>
+
+                                <argument>--encoding</argument>
+                                <argument>${project.build.sourceEncoding}</argument>
+
+                                <argument>--use-version</argument>
+                                <argument>java-${maven.compiler.release}</argument>
+
+                                <argument>--aux-classpath</argument>
+                                <classpath />
+
+                                <argument>--no-cache</argument>
+
+                                <argument>--threads</argument>
+                                <argument>1</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>${spotbugs-maven-plugin.version}</version>
+
+                <dependencies>
+                    <dependency>
+                        <groupId>com.github.spotbugs</groupId>
+                        <artifactId>spotbugs</artifactId>
+                        <version>${spotbugs.version}</version>
+                    </dependency>
+
+                    <!-- Security override: GHSA-8wh2-6qhj-h7j9 -->
+                    <dependency>
+                        <groupId>org.iq80.snappy</groupId>
+                        <artifactId>snappy</artifactId>
+                        <version>${spotbugs-snappy.version}</version>
+                    </dependency>
+                </dependencies>
+
+                <configuration>
+                    <effort>Max</effort>
+                    <threshold>Low</threshold>
+                    <failThreshold>Low</failThreshold>
+
+                    <failOnError>true</failOnError>
+                    <maxAllowedViolations>0</maxAllowedViolations>
+                    <noClassOk>false</noClassOk>
+
+                    <includeTests>true</includeTests>
+
+                    <xmlOutput>true</xmlOutput>
+                    <htmlOutput>false</htmlOutput>
+
+                    <spotbugsXmlOutputDirectory>${project.build.directory}</spotbugsXmlOutputDirectory>
+                    <spotbugsXmlOutputFilename>spotbugsXml.xml</spotbugsXmlOutputFilename>
+
+                    <maxHeap>512</maxHeap>
+                    <timeout>120000</timeout>
+                </configuration>
+
+                <executions>
+                    <execution>
+                        <id>enforce-bytecode-quality</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
         </plugins>
     </build>
 

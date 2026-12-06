@@ -4,8 +4,8 @@ package io.github.bambino48.devloganalyzer.domain.model;
  * Represents the supported severity levels of a log entry.
  *
  * <p>
- * Each constant identifies a recognized severity level within the
- * DevLogAnalyzer domain model.</p>
+ * Each constant identifies a recognized severity level within the DevLogAnalyzer domain model.
+ * </p>
  */
 public enum LogLevel {
 
