@@ -6,11 +6,11 @@
 | ------------------- | -------------------------------- |
 | Project             | DevLogAnalyzer                   |
 | Development version | V1                               |
-| Document version    | 1.1                              |
+| Document version    | 1.2                              |
 | Roadmap step        | 14                               |
 | Related issue       | #6                               |
 | Status              | Approved                         |
-| Last updated        | 2026-12-03                       |
+| Last updated        | 2026-12-07                       |
 | Architecture style  | Pragmatic Hexagonal Architecture |
 | Build structure     | Single Maven module              |
 
@@ -580,6 +580,43 @@ See ADR-002 for the dependency direction decision.
 
 ## 16. Analysis Processing Flow
 
+````mermaid
+sequenceDiagram
+    actor User
+    participant CLI
+    participant UseCase as AnalyzeLogs
+    participant Source as LogSou----------------------- |
+| DEP-001 | Domain must not depend on application or adapters.                   |
+| DEP-002 | Domain must not depend on bootstrap.                                 |
+| DEP-003 | Domain must not depend on external frameworks.                       |
+| DEP-004 | Application may depend on domain.                                    |
+| DEP-005 | Application owns its input and output ports.                         |
+| DEP-006 | Application must not depend on concrete adapters.                    |
+| DEP-007 | Driving adapters may depend on application contracts.                |
+| DEP-008 | Driven adapters implement application-owned contracts.               |
+| DEP-009 | Adapters must not depend on bootstrap.                               |
+| DEP-010 | Bootstrap may assemble all required components.                      |
+| DEP-011 | Cyclic dependencies between architectural boundaries are prohibited. |
+| DEP-012 | Framework-specific types must not cross core boundaries.             |
+
+### 15.1. Dependency Matrix
+
+| Source package | Domain  | Application | Adapters   | Bootstrap |
+| -------------- | ------- | ----------- | ---------- | --------- |
+| Domain         | Allowed | Forbidden   | Forbidden  | Forbidden |
+| Application    | Allowed | Allowed     | Forbidden  | Forbidden |
+| Adapters       | Allowed | Allowed     | Restricted | Forbidden |
+| Bootstrap      | Allowed | Allowed     | Allowed    | Allowed   |
+
+Adapter-to-adapter dependencies require explicit justification.
+
+Cross-adapter communication should normally be coordinated
+through application operations or shared contracts.
+
+See ADR-002 for the dependency direction decision.
+
+## 16. Analysis Processing Flow
+
 ```mermaid
 sequenceDiagram
     actor User
@@ -606,7 +643,7 @@ sequenceDiagram
     Accumulator-->>UseCase: immutable result
     UseCase-->>CLI: analysis result
     CLI-->>User: statistical summary
-```
+````
 
 The use case must ensure resource closure even when
 processing fails before normal completion.
