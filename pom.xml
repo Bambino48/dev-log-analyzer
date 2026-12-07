@@ -95,6 +95,16 @@
         <!-- Test dependency versions -->
         <junit-jupiter.version>6.1.3</junit-jupiter.version>
 
+        <!-- Code coverage configuration -->
+        <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
+        <jacoco-plexus-utils.version>3.6.2</jacoco-plexus-utils.version>
+        <jacoco.agent.argLine></jacoco.agent.argLine>
+
+        <!-- DEVLOG-QG-001: minimum coverage requirements -->
+        <jacoco.minimum.instruction.coverage>0.95</jacoco.minimum.instruction.coverage>
+        <jacoco.minimum.line.coverage>0.95</jacoco.minimum.line.coverage>
+        <jacoco.minimum.branch.coverage>0.90</jacoco.minimum.branch.coverage>
+
         <!-- Build dependency security overrides -->
         <plexus-utils.clean.version>4.0.3</plexus-utils.clean.version>
         <plexus-utils.resources.version>3.6.2</plexus-utils.resources.version>
@@ -207,6 +217,133 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven-surefire-plugin.version}</version>
+
+                <configuration>
+                    <argLine>@{jacoco.agent.argLine}</argLine>
+                    <forkCount>1</forkCount>
+                    <reuseForks>true</reuseForks>
+                    <failIfNoTests>true</failIfNoTests>
+                    <failIfNoSpecifiedTests>true</failIfNoSpecifiedTests>
+                    <testFailureIgnore>false</testFailureIgnore>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco-maven-plugin.version}</version>
+
+                <dependencies>
+                    <!-- Security override: SCA-FIND-018 / GHSA-6fmv-xxpf-w3cw -->
+                    <dependency>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-utils</artifactId>
+                        <version>${jacoco-plexus-utils.version}</version>
+                    </dependency>
+                </dependencies>
+
+                <executions>
+                    <execution>
+                        <id>prepare-code-coverage-agent</id>
+                        <phase>initialize</phase>
+
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+
+                        <configuration>
+                            <propertyName>jacoco.agent.argLine</propertyName>
+                            <destFile>${project.build.directory}/jacoco.exec</destFile>
+                            <append>false</append>
+                            <output>file</output>
+                            <dumpOnExit>true</dumpOnExit>
+                            <includes>
+                                <include>io.github.bambino48.devloganalyzer.*</include>
+                            </includes>
+                            <excludes>
+                                <exclude>io.github.bambino48.devloganalyzer.*Test</exclude>
+                            </excludes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>generate-code-coverage-report</id>
+                        <phase>verify</phase>
+
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+
+                        <configuration>
+                            <dataFile>${project.build.directory}/jacoco.exec</dataFile>
+                            <outputDirectory>${project.build.directory}/coverage/jacoco</outputDirectory>
+                            <formats>
+                                <format>HTML</format>
+                                <format>XML</format>
+                            </formats>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>jacoco-check</id>
+                        <phase>verify</phase>
+
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+
+                        <configuration>
+                            <dataFile>${project.build.directory}/jacoco.exec</dataFile>
+
+                            <haltOnFailure>true</haltOnFailure>
+                            <skip>false</skip>
+
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+
+                                    <limits>
+                                        <limit>
+                                            <counter>INSTRUCTION</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>${jacoco.minimum.instruction.coverage}</minimum>
+                                        </limit>
+
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>${jacoco.minimum.line.coverage}</minimum>
+                                        </limit>
+
+                                        <limit>
+                                            <counter>BRANCH</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>${jacoco.minimum.branch.coverage}</minimum>
+                                        </limit>
+
+                                        <limit>
+                                            <counter>CLASS</counter>
+                                            <value>TOTALCOUNT</value>
+                                            <minimum>1</minimum>
+                                        </limit>
+
+                                        <limit>
+                                            <counter>INSTRUCTION</counter>
+                                            <value>TOTALCOUNT</value>
+                                            <minimum>1</minimum>
+                                        </limit>
+
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>TOTALCOUNT</value>
+                                            <minimum>1</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
 
             <plugin>
@@ -227,6 +364,12 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
                 <version>${maven-enforcer-plugin.version}</version>
+
+                <!-- Mandatory enforcement for DEVLOG-QG-001 -->
+                <configuration>
+                    <skip>false</skip>
+                    <fail>true</fail>
+                </configuration>
 
                 <executions>
                     <execution>
@@ -281,9 +424,108 @@
                                     <banMavenDefaults>true</banMavenDefaults>
                                     <phases>clean,verify</phases>
                                 </requirePluginVersions>
+
+                                <!-- DEVLOG-QG-001: protect approved coverage thresholds -->
+                                <requireProperty>
+                                    <property>jacoco.minimum.instruction.coverage</property>
+                                    <regex>^0\.95$</regex>
+                                    <regexMessage>DEVLOG-QG-001: jacoco.minimum.instruction.coverage must be 0.95.</regexMessage>
+                                </requireProperty>
+
+                                <requireProperty>
+                                    <property>jacoco.minimum.line.coverage</property>
+                                    <regex>^0\.95$</regex>
+                                    <regexMessage>DEVLOG-QG-001: jacoco.minimum.line.coverage must be 0.95.</regexMessage>
+                                </requireProperty>
+
+                                <requireProperty>
+                                    <property>jacoco.minimum.branch.coverage</property>
+                                    <regex>^0\.90$</regex>
+                                    <regexMessage>DEVLOG-QG-001: jacoco.minimum.branch.coverage must be 0.90.</regexMessage>
+                                </requireProperty>
                             </rules>
 
                             <fail>true</fail>
+                        </configuration>
+                    </execution>
+
+                    <!-- DEVLOG-QG-001: reject stale coverage evidence -->
+                    <execution>
+                        <id>coverage-preflight</id>
+                        <phase>initialize</phase>
+
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+
+                        <configuration>
+                            <fail>true</fail>
+
+                            <rules>
+                                <requireFilesDontExist>
+                                    <files>
+                                        <file>${project.build.directory}/jacoco.exec</file>
+                                        <file>${project.build.directory}/coverage/jacoco/jacoco.xml</file>
+                                        <file>${project.build.directory}/coverage/jacoco/index.html</file>
+                                    </files>
+                                </requireFilesDontExist>
+                            </rules>
+                        </configuration>
+                    </execution>
+
+                    <!-- DEVLOG-QG-001: require fresh coverage execution data -->
+                    <execution>
+                        <id>coverage-evidence-required</id>
+                        <phase>prepare-package</phase>
+
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+
+                        <configuration>
+                            <fail>true</fail>
+
+                            <rules>
+                                <requireFilesExist>
+                                    <files>
+                                        <file>${project.build.directory}/jacoco.exec</file>
+                                        <file>${project.build.outputDirectory}</file>
+                                    </files>
+                                </requireFilesExist>
+
+                                <requireFilesSize>
+                                    <minsize>1</minsize>
+                                    <maxsize>9223372036854775807</maxsize>
+
+                                    <files>
+                                        <file>${project.build.directory}/jacoco.exec</file>
+                                    </files>
+                                </requireFilesSize>
+                            </rules>
+                        </configuration>
+                    </execution>
+
+                    <!-- DEVLOG-QG-001: require final coverage reports -->
+                    <execution>
+                        <id>coverage-report-required</id>
+                        <phase>verify</phase>
+
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+
+                        <configuration>
+                            <rules>
+                                <requireFilesSize>
+                                    <minsize>1</minsize>
+                                    <maxsize>9223372036854775807</maxsize>
+
+                                    <files>
+                                        <file>${project.build.directory}/coverage/jacoco/jacoco.xml</file>
+                                        <file>${project.build.directory}/coverage/jacoco/index.html</file>
+                                    </files>
+                                </requireFilesSize>
+                            </rules>
                         </configuration>
                     </execution>
                 </executions>
@@ -388,8 +630,6 @@
                     </execution>
                 </executions>
             </plugin>
-
-
 
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -512,6 +752,8 @@
 
                     <spotbugsXmlOutputDirectory>${project.build.directory}</spotbugsXmlOutputDirectory>
                     <spotbugsXmlOutputFilename>spotbugsXml.xml</spotbugsXmlOutputFilename>
+
+                    <excludeFilterFile>${project.basedir}/config/quality/spotbugs-exclude.xml</excludeFilterFile>
 
                     <maxHeap>512</maxHeap>
                     <timeout>120000</timeout>
