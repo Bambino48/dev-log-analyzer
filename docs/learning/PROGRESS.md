@@ -70,35 +70,31 @@ release numbers.
 | Property | Current state |
 | --- | --- |
 | Active version | V1 |
-| Active phase | B - Software Engineering Design |
-| Active roadmap step | 16 |
-| Active substep | 16-C - Consolidation and integration |
-| Last completed roadmap step | 15 |
-| Completed roadmap steps | 15/225 |
-| Completed V1 steps | 15/50 |
-| Completed phase A steps | 10/10 |
-| Completed phase B steps | 5/6 |
-| Global roadmap completion | 6.67% |
-| Active Git branch | docs/8-testing-strategy |
-| Last integrated main commit | `b38ef51c7a2d69a5ec75616b0dfd41b6d92544fc` |
-| Remote repository | Public; main synchronized after PR #19 |
+| Active phase | C - Java Project Initialization |
+| Active roadmap step | 21 - Application testing |
+| Active delivery | L21-C - Pre-commit review (documentation correction) |
+| Last completed roadmap step (carried forward) | 20 |
+| Completed roadmap steps (carried forward) | 20/225 (8.89%) |
+| Completed V1 steps (carried forward) | 20/50 (40%) |
+| Active Git branch | test/13-automated-java-tests |
+| Latest integrated main commit | Not reverified at this checkpoint |
 | GitHub plan target | Free only |
-| Published releases | 0 |
-| Application source code | Not introduced |
-| Maven project | Not introduced |
-| Application tests | Not introduced |
-| CI/CD pipeline | Not configured |
+| Published releases | 0 recorded |
+| Application source code | Foundation implemented |
+| Maven project | Operational locally |
+| Application tests | 193 passing in final nominal build |
+| CI/CD pipeline | Enforcement pending; remote state not reverified |
 | Production deployment | Not available |
 
-Steps 01-15 are complete within their recorded scopes. Step 16 has
-approved testing documents and successful structural checks; its
-integration and milestone closure are pending. See section 22 for
-historical evidence and remaining limitations.
+The supplied historical document stops at step 16. The current checkpoint
+is based on subsequent development-session results; intermediate Git
+integration records are not reconstructed or claimed as independently verified.
 
-After review, signed contribution, squash merge and synchronization of
-this update, step 16 may be closed: 16/225 (7.11%), V1 16/50 (32%),
-Phase B 6/6 (100%). This is a conditional target, not an observed result.
-The separate AI agent supervision exercise remains deferred.
+L21-A is technically validated; L21-B documentation is installed locally; structural correction and
+maintainer review remain pending. L21-C (signed Git delivery and integration) is pending.
+Do not record step 21 as completed until the applicable delivery checks
+are satisfied. Step 22 CI remains pending; the next functional milestone
+is M02 (bounded log ingestion), subject to its prerequisites.
 
 ## 5. Development Status Model
 
@@ -791,7 +787,8 @@ application capability has been implemented.
 
 The complete audit evidence is summarized in the progress record.
 
-No application-level tests have been introduced at this stage.
+At this historical checkpoint, no application-level tests had been introduced.
+For the current test baseline, see the step 21 record in section 22.
 
 ### 11.4. Subsequent Roadmap Acceptance Criteria
 
@@ -923,6 +920,8 @@ No application-level security guarantees are currently claimed.
 | APP-FIND-002/003 | Broad third-party repository scope and write permissions | MITIGATED |
 
 ISSUE-001 does not block the current documentation activities.
+ISSUE-007 is resolved for the local automated test baseline as of step 21;
+full functional and integration test coverage remains future work.
 
 Its resolution will be addressed through the approved
 project-specific Java configuration strategy.
@@ -952,6 +951,10 @@ requirements or explicitly requested by the maintainer.
 
 ## 16. Pending Decisions
 
+This table preserves the earlier decision checkpoint. For the locally
+implemented test and quality tooling (PEND-006), see the step 21 record
+in section 22; later decisions remain subject to their applicable scope.
+
 | ID       | Decision                                    | Status  |
 | -------- | ------------------------------------------- | ------- |
 | PEND-001 | Remote repository visibility: PUBLIC        | RESOLVED |
@@ -971,7 +974,9 @@ stage rather than through speculative implementation.
 ## 17. Upcoming Development Stages
 
 Phase A is complete within its recorded scope. Remaining protection
-experiments are deferred. Phase B is awaiting step 16 integration.
+experiments are deferred. The current session has advanced to step 21;
+intermediate Git integration records for steps 16-20 have not been
+independently reconstructed. See section 4 for the carried-forward state.
 
 ### Phase B - Software Design
 
@@ -1088,25 +1093,21 @@ without duplicating sensitive or unnecessarily large logs.
 
 ## 21. Current Checkpoint
 
-Current activity: V1 / Phase B / Step 16-C (IN_PROGRESS).
+Current activity: V1 / Phase C / Step 21 / L21-C (IN_PROGRESS).
 
-Last observed integrated main: `b38ef51c7a2d69a5ec75616b0dfd41b6d92544fc`.
-PR #19 merged at 2026-12-03 20:40:28 UTC; issue #7 closed. Main was
-fast-forwarded and clean before the current branch was created.
-
-Current branch: `docs/8-testing-strategy`. Issue #8 is the active issue.
-The two new testing documents are approved; 23/23 initial structural
-checks passed. Four existing design documents have locally verified
-version and revision metadata. No commit of this contribution is claimed.
+Current branch: `test/13-automated-java-tests`; related issue #13.
+The final local build passed on 2026-12-07 at 19:44:57 UTC.
+See the Step 21 Local Verification Checkpoint in section 22.
 
 ### Next Activity
 
-Review the updated progress document and the current design changes.
-Confirm the priority summary and MIT-020 semantic consistency, stage
-only the intended files, create a signed commit, publish and review a
-pull request closing issue #8, squash merge and synchronize main.
-Confirm milestone V1-M01 closure conditions. Then begin step 17,
-Maven project initialization, using project-specific Java 21 configuration.
+Review the corrected documentation and intended changes, confirm the
+index and signing configuration, and obtain maintainer authorization
+before creating signed commits. Publish and integrate through the
+protected pull request workflow only after explicit approval.
+Do not close step 21 until the applicable delivery checks are satisfied.
+Step 22 CI remains pending before the next functional milestone,
+M02 (bounded log ingestion), subject to its prerequisites.
 
 ### Authorization Boundary
 
@@ -2210,3 +2211,50 @@ states before recording their closure. Begin phase C at step 17 using
 Java 21; introduce Maven configuration and implementation incrementally.
 No application source, Maven build, CI pipeline, release or deployment is
 introduced by this documentary checkpoint.
+
+### 2026-12-07 - Step 21 Local Verification Checkpoint
+
+The approved local build policy DEVLOG-QG-001 requires bundle-level
+instruction and line coverage of at least 95% and branch coverage of
+at least 90%. The target is 100% where measurable. Maven Enforcer
+protects these thresholds, rejects residual coverage evidence, requires
+non-empty execution data and requires non-empty HTML and XML reports.
+JaCoCo checks the thresholds during `verify`. Do not weaken the gates
+or introduce unjustified exclusions. Use `clean verify` for full builds.
+
+The 11 original negative scenarios and three threshold override tests
+passed during the local validation campaign. The final nominal build
+passed on 2026-12-07 at 19:44:57 UTC (39.308 s), with 193 tests,
+zero failures, errors or skips, and nine measurable JaCoCo classes.
+The earlier measured baseline was 100% for all six JaCoCo metrics;
+the final build log confirms thresholds, not exact final percentages.
+Remaining limitations: negative testing of missing/empty final reports,
+exhaustive execution-data/bytecode consistency, complete distribution
+license compliance, PMD auxiliary-classpath warning, and CI enforcement.
+These results do not certify application security or all Maven bypasses.
+
+Local toolchain: Java 21 (Temurin 21.0.12.1), Maven Wrapper 3.10.2,
+JUnit Jupiter 6.1.3, Surefire 3.6.1, JaCoCo 0.8.16 and Enforcer 3.7.0.
+The final build compiled 35 main sources and eight test sources.
+Spotless checked 43 files, Checkstyle and PMD reported zero violations,
+and SpotBugs reported zero bugs and errors. The final report size rule
+passed after its unintended default maximum was removed.
+
+Dependency audit scope: 39 consolidated coordinates plus one declared-only
+coordinate queried against OSV, with no residual findings reported at
+that checkpoint. License metadata was resolved for 39 coordinates;
+complete embedded-component inventory and distribution compliance were
+not established. SCA-FIND-018 was remediated in the audited JaCoCo scope.
+
+L21-A is technically validated; L21-B documentation is installed locally; structural correction and
+maintainer review remain pending. L21-C (signed Git delivery and integration) is pending.
+Do not record step 21 as completed until the applicable delivery checks
+are satisfied. Step 22 CI remains pending; the next functional milestone
+is M02 (bounded log ingestion), subject to its prerequisites.
+
+Use accelerated professional development: group related work into
+functional deliveries with design, implementation, validation and delivery.
+Consolidate related checks and avoid repeating validated audits unless
+new evidence or affected dependencies justify them. Preserve security,
+quality, authorization and required acceptance checkpoints. Historical
+roadmap identifiers remain authoritative for traceability.

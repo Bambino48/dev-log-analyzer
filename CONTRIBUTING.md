@@ -82,8 +82,7 @@ The initial development environment targets:
 - Git.
 - A compatible Java development environment.
 
-The Maven Wrapper will be introduced during the project
-configuration stage.
+The Maven Wrapper is configured. Use it for project verification.
 
 ### 4.2. Environment Configuration
 
@@ -102,8 +101,7 @@ Follow the repository conventions defined in:
 
 ### 4.3. Build Instructions
 
-Once the Maven project and Maven Wrapper have been introduced,
-the standard verification commands will be:
+The standard verification commands are:
 
 Windows:
 
@@ -117,8 +115,8 @@ Linux and macOS:
 ./mvnw clean verify
 ```
 
-These commands are not available during the initial repository
-documentation stage.
+The Windows command has been validated locally; cross-platform
+verification remains pending.
 
 Do not claim a successful build without executing the applicable
 verification command.
@@ -247,20 +245,20 @@ protections and verification of the restored configuration.
 
 Use descriptive branch names with an appropriate prefix.
 
-| Prefix | Purpose |
-|---|---|
-| `feat/` | New functionality |
-| `fix/` | Bug fixes |
-| `hotfix/` | Urgent corrections |
-| `docs/` | Documentation |
-| `test/` | Automated tests |
-| `refactor/` | Internal restructuring |
-| `perf/` | Performance improvements |
-| `chore/` | General maintenance |
-| `ci/` | Continuous integration |
-| `build/` | Build configuration |
-| `security/` | Security improvements |
-| `spike/` | Time-boxed technical exploration |
+| Prefix      | Purpose                          |
+| ----------- | -------------------------------- |
+| `feat/`     | New functionality                |
+| `fix/`      | Bug fixes                        |
+| `hotfix/`   | Urgent corrections               |
+| `docs/`     | Documentation                    |
+| `test/`     | Automated tests                  |
+| `refactor/` | Internal restructuring           |
+| `perf/`     | Performance improvements         |
+| `chore/`    | General maintenance              |
+| `ci/`       | Continuous integration           |
+| `build/`    | Build configuration              |
+| `security/` | Security improvements            |
+| `spike/`    | Time-boxed technical exploration |
 
 Examples:
 
@@ -321,19 +319,19 @@ ci(build): introduce automated verification
 
 ### 9.2. Commit Types
 
-| Type | Purpose |
-|---|---|
-| `feat` | New functionality |
-| `fix` | Bug correction |
-| `docs` | Documentation changes |
-| `style` | Formatting-only changes |
-| `refactor` | Internal code restructuring |
-| `perf` | Performance improvements |
-| `test` | Test additions or modifications |
-| `build` | Build system changes |
-| `ci` | Continuous integration changes |
-| `chore` | General maintenance |
-| `revert` | Revert a previous change |
+| Type       | Purpose                         |
+| ---------- | ------------------------------- |
+| `feat`     | New functionality               |
+| `fix`      | Bug correction                  |
+| `docs`     | Documentation changes           |
+| `style`    | Formatting-only changes         |
+| `refactor` | Internal code restructuring     |
+| `perf`     | Performance improvements        |
+| `test`     | Test additions or modifications |
+| `build`    | Build system changes            |
+| `ci`       | Continuous integration changes  |
+| `chore`    | General maintenance             |
+| `revert`   | Revert a previous change        |
 
 Security-related changes should use the appropriate commit type,
 such as `fix` or `feat`, with a relevant scope.
@@ -692,16 +690,27 @@ The detailed quality policy is defined in
 
 ### 18.1. Operational Quality Controls
 
-| Quality gate         | Tool           | Maven phase |
-| -------------------- | -------------- | ----------- |
-| Build governance     | Maven Enforcer | validate    |
-| Source formatting    | Spotless       | validate    |
-| Coding conventions   | Checkstyle     | validate    |
-| Java compilation     | Maven Compiler | compile     |
-| Source code analysis | PMD CLI        | verify      |
-| Bytecode analysis    | SpotBugs       | verify      |
+| Quality gate         | Tool             | Maven phase                           |
+| -------------------- | ---------------- | ------------------------------------- |
+| Build governance     | Maven Enforcer   | validate                              |
+| Source formatting    | Spotless         | validate                              |
+| Coding conventions   | Checkstyle       | validate                              |
+| Java compilation     | Maven Compiler   | compile                               |
+| Automated tests      | JUnit / Surefire | test                                  |
+| Coverage evidence    | Maven Enforcer   | initialize / prepare-package / verify |
+| Coverage thresholds  | JaCoCo           | verify                                |
+| Source code analysis | PMD CLI          | verify                                |
+| Bytecode analysis    | SpotBugs         | verify                                |
 
 The configured quality controls must not be bypassed.
+
+The approved local build policy DEVLOG-QG-001 requires bundle-level
+instruction and line coverage of at least 95% and branch coverage of
+at least 90%. The target is 100% where measurable. Maven Enforcer
+protects these thresholds, rejects residual coverage evidence, requires
+non-empty execution data and requires non-empty HTML and XML reports.
+JaCoCo checks the thresholds during `verify`. Do not weaken the gates
+or introduce unjustified exclusions. Use `clean verify` for full builds.
 
 ### 18.2. Mandatory Local Verification
 
@@ -730,8 +739,6 @@ quality verification.
 The following controls will be introduced or strengthened according
 to the project roadmap:
 
-- Automated application tests.
-- Code coverage enforcement.
 - Architecture verification.
 - Additional security analysis.
 - Continuous integration.

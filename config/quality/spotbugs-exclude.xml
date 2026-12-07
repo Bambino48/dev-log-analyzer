@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+
+    <!--
+        Reference: TST-FIND-002 / TST-DEC-013
+
+        The unit test deliberately passes null to AnalysisResult.count()
+        to verify the required NullPointerException contract.
+
+        This exception is limited to the specific test class,
+        compiler-generated test lambda, and reported bug pattern.
+
+        Production code and all other bug patterns remain subject
+        to normal SpotBugs analysis.
+    -->
+    <Match>
+        <Class name="io.github.bambino48.devloganalyzer.domain.model.AnalysisResultTest"/>
+        <Method name="~lambda\$shouldRejectNullSeverityLookup\$[0-9]+"/>
+        <Bug pattern="NP_NULL_PARAM_DEREF_ALL_TARGETS_DANGEROUS"/>
+    </Match>
+
+</FindBugsFilter>

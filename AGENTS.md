@@ -46,15 +46,15 @@ than speculative architectural complexity.
 
 The project follows seven progressive development versions.
 
-| Version | Scope | Roadmap steps |
-|---|---|---|
-| V1 | Java CLI and core analysis engine | 01-50 |
-| V2 | Performance and concurrency | 51-72 |
-| V3 | Spring Boot backend | 73-106 |
-| V4 | Angular web application | 107-141 |
-| V5 | Real-time log processing | 142-165 |
-| V6 | AI-assisted analysis | 166-190 |
-| V7 | DevOps and production readiness | 191-225 |
+| Version | Scope                             | Roadmap steps |
+| ------- | --------------------------------- | ------------- |
+| V1      | Java CLI and core analysis engine | 01-50         |
+| V2      | Performance and concurrency       | 51-72         |
+| V3      | Spring Boot backend               | 73-106        |
+| V4      | Angular web application           | 107-141       |
+| V5      | Real-time log processing          | 142-165       |
+| V6      | AI-assisted analysis              | 166-190       |
+| V7      | DevOps and production readiness   | 191-225       |
 
 Agents must:
 
@@ -191,6 +191,13 @@ For each implementation stage, follow this sequence:
 10. Obtain the required maintainer validation before advancing.
 
 Prefer small, coherent and reviewable changes.
+
+Use accelerated professional development: group related work into
+functional deliveries with design, implementation, validation and delivery.
+Consolidate related checks and avoid repeating validated audits unless
+new evidence or affected dependencies justify them. Preserve security,
+quality, authorization and required acceptance checkpoints. Historical
+roadmap identifiers remain authoritative for traceability.
 
 Do not combine unrelated features, dependency upgrades, formatting
 changes or architectural refactoring in the same task.
@@ -382,6 +389,16 @@ Preserve the validated build quality gates:
 - Checkstyle.
 - PMD CLI.
 - SpotBugs.
+- JUnit Jupiter via Maven Surefire.
+- JaCoCo coverage and evidence checks.
+
+The approved local build policy DEVLOG-QG-001 requires bundle-level
+instruction and line coverage of at least 95% and branch coverage of
+at least 90%. The target is 100% where measurable. Maven Enforcer
+protects these thresholds, rejects residual coverage evidence, requires
+non-empty execution data and requires non-empty HTML and XML reports.
+JaCoCo checks the thresholds during `verify`. Do not weaken the gates
+or introduce unjustified exclusions. Use `clean verify` for full builds.
 
 Use the complete Maven verification when execution is authorized
 and relevant to the requested task.
