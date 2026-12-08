@@ -422,6 +422,15 @@ Do not claim that application tests, coverage enforcement, or
 continuous integration controls are operational before they have
 been configured and verified.
 
+The required CI check is `Java 21 - Build and Quality Gates` from
+GitHub Actions. Preserve the active strict main ruleset and its absence
+of bypass actors. Keep workflow actions pinned to complete commit SHAs,
+permissions minimal and credentials non-persistent. Do not bypass or
+rename required checks without approved migration and verification.
+Use synthetic test data and do not upload raw logs or secrets.
+The contribution workflow is validated; integration and the main push
+run remain pending at the step 22 checkpoint.
+
 All execution, file modification, and publication operations remain
 subject to the authorization rules defined in this document.
 

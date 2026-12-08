@@ -71,30 +71,26 @@ release numbers.
 | --- | --- |
 | Active version | V1 |
 | Active phase | C - Java Project Initialization |
-| Active roadmap step | 21 - Application testing |
-| Active delivery | L21-C - Pre-commit review (documentation correction) |
-| Last completed roadmap step (carried forward) | 20 |
-| Completed roadmap steps (carried forward) | 20/225 (8.89%) |
-| Completed V1 steps (carried forward) | 20/50 (40%) |
-| Active Git branch | test/13-automated-java-tests |
-| Latest integrated main commit | Not reverified at this checkpoint |
+| Active roadmap step | 22 - Continuous integration |
+| Active delivery | L22-C - Documentation and integration |
+| Last completed roadmap step (carried forward) | 21 |
+| Completed roadmap steps (carried forward) | 21/225 (9.33%) |
+| Completed V1 steps (carried forward) | 21/50 (42%) |
+| Active Git branch | ci/14-github-actions |
+| Latest integrated main commit | bdc3040a502f8012ae02eb7c64e7178328240207 |
 | GitHub plan target | Free only |
 | Published releases | 0 recorded |
 | Application source code | Foundation implemented |
 | Maven project | Operational locally |
-| Application tests | 193 passing in final nominal build |
-| CI/CD pipeline | Enforcement pending; remote state not reverified |
+| Application tests | 193 passing on Windows and Linux CI |
+| CI/CD pipeline | PR CI verified; strict required check active; main push pending |
 | Production deployment | Not available |
 
-The supplied historical document stops at step 16. The current checkpoint
-is based on subsequent development-session results; intermediate Git
-integration records are not reconstructed or claimed as independently verified.
-
-L21-A is technically validated; L21-B documentation is installed locally; structural correction and
-maintainer review remain pending. L21-C (signed Git delivery and integration) is pending.
-Do not record step 21 as completed until the applicable delivery checks
-are satisfied. Step 22 CI remains pending; the next functional milestone
-is M02 (bounded log ingestion), subject to its prerequisites.
+Step 21 was integrated through PR #25 on 2026-12-07; issue #13 is
+closed. Intermediate Git integration records are not reconstructed.
+L22-A and L22-B are verified. L22-C is in progress; PR #26 integration,
+main push verification and issue #14 closure remain pending.
+The next functional milestone is M02 (bounded log ingestion).
 
 ## 5. Development Status Model
 
@@ -906,7 +902,7 @@ No application-level security guarantees are currently claimed.
 | ISSUE-004 | Effective editor configuration behavior not fully verified         | PLANNED  |
 | ISSUE-005 | GitHub README rendering verified in step 08-G                      | RESOLVED |
 | ISSUE-006 | Private vulnerability reporting configured                         | RESOLVED |
-| ISSUE-007 | Application-level tests not yet available                          | PLANNED  |
+| ISSUE-007 | Initial automated test baseline available on Windows and Linux | RESOLVED (baseline) |
 | ISSUE-008 | Final repository documentation audit closure                       | RESOLVED |
 | SYNC-FIND-001 | PowerShell native argument quoting in JQ filter                 | RESOLVED |
 | PR-FIND-001 | GraphQL creation error; separate creation and metadata workaround | RESOLVED |
@@ -942,7 +938,7 @@ project-specific Java configuration strategy.
 | OPT-PEND-001 | Remaining operational protection rejection tests | DEFERRED |
 | OPT-PEND-002 | Isolated experimental GitHub laboratory | DEFERRED |
 | OPT-PEND-003 | Mandatory server-side commit signatures | DEFERRED |
-| CI-PEND-001 | Required CI quality gates | PLANNED (step 22) |
+| CI-PEND-001 | Required CI quality gates | VERIFIED (contribution CI); main push pending |
 
 Deferred work must not be counted as completed.
 
@@ -974,7 +970,7 @@ stage rather than through speculative implementation.
 ## 17. Upcoming Development Stages
 
 Phase A is complete within its recorded scope. Remaining protection
-experiments are deferred. The current session has advanced to step 21;
+experiments are deferred. The current session has advanced to step 22;
 intermediate Git integration records for steps 16-20 have not been
 independently reconstructed. See section 4 for the carried-forward state.
 
@@ -1093,21 +1089,19 @@ without duplicating sensitive or unnecessarily large logs.
 
 ## 21. Current Checkpoint
 
-Current activity: V1 / Phase C / Step 21 / L21-C (IN_PROGRESS).
+Current activity: V1 / Phase C / Step 22 / L22-C (IN_PROGRESS).
 
-Current branch: `test/13-automated-java-tests`; related issue #13.
-The final local build passed on 2026-12-07 at 19:44:57 UTC.
-See the Step 21 Local Verification Checkpoint in section 22.
+Current branch: `ci/14-github-actions`; related issue #14; PR #26.
+Step 21 is integrated in main. Contribution CI and strict protection
+are verified; the experimental PR #27 is closed without merging.
 
 ### Next Activity
 
-Review the corrected documentation and intended changes, confirm the
-index and signing configuration, and obtain maintainer authorization
-before creating signed commits. Publish and integrate through the
-protected pull request workflow only after explicit approval.
-Do not close step 21 until the applicable delivery checks are satisfied.
-Step 22 CI remains pending before the next functional milestone,
-M02 (bounded log ingestion), subject to its prerequisites.
+Review and sign the documentation contribution, publish it and confirm
+the resulting required CI check. Obtain authorization before squash
+merging PR #26. Verify the main push run, synchronize main and close
+issue #14 only after the applicable delivery checks pass.
+Then proceed to M02 (bounded log ingestion).
 
 ### Authorization Boundary
 
@@ -2258,3 +2252,50 @@ Consolidate related checks and avoid repeating validated audits unless
 new evidence or affected dependencies justify them. Preserve security,
 quality, authorization and required acceptance checkpoints. Historical
 roadmap identifiers remain authoritative for traceability.
+
+
+### 2026-12-08 - Step 21 Integration and Step 22 CI Checkpoint
+
+Step 21 completed through squash merge of PR #25 on 2026-12-07 at
+21:28:06 UTC. Integration commit:
+`bdc3040a502f8012ae02eb7c64e7178328240207`. The parent and tree matched
+the approved candidate, GitHub verified the integration signature,
+issue #13 closed, main synchronized, temporary branches were removed
+and the working tree was clean. Independent local verification of the
+squash signature remains deferred.
+
+Step 22: L22-A and L22-B verified; L22-C in progress. PR #26 introduced
+`.github/workflows/ci.yml` in commit
+`33c80c09ddb490b9165e7287568a0da26e5258e9`.
+
+- Ubuntu 24.04, Temurin Java 21, Maven Wrapper 3.10.2.
+- Required check: `Java 21 - Build and Quality Gates`.
+- SHA-pinned checkout v7.0.1, setup-java v6.3.0 and upload-artifact v7.0.2.
+- Read-only contents permission, no persisted checkout credentials,
+  no configured Maven cache, 15-minute timeout, 14-day report retention.
+- Nominal run 48009357644: success on 2026-12-08 at 07:18:12 UTC;
+  37-second job, 193 tests in eight suites, zero failures/errors/skips.
+- JaCoCo: instructions 459/459, branches 36/36, lines 92/92,
+  complexity 39/39, methods 21/21 and classes 9/9 (100% each).
+  All three DEVLOG-QG-001 thresholds passed; five report types present.
+- CI-NEG-001, PR #27, run 48011552984: 194 tests, one intentional
+  assertion failure, zero errors/skips; Maven and CI failed as expected.
+- Ruleset 28437879 remains active with five rules, required check
+  integration ID 15368, strict freshness enabled and no bypass actors.
+- CI-NEG-002: PR #27 was observed BLOCKED while not a draft; both
+  checks failed, including run 48049950576. The script's single-check
+  assumption caused a false negative; observed evidence was accepted.
+  No actual merge attempt was made. Draft status was restored.
+- PR #27 closed without merging; experimental branches removed,
+  test fixture absent, main and PR #26 preserved; working tree clean.
+
+The prior local coverage and dependency audit limitations remain:
+negative missing/empty final-report checks, exhaustive execution-data
+and bytecode consistency, full embedded inventory and distribution
+license compliance, PMD auxiliary-classpath warning, and independent
+local squash signature verification. CI results do not establish
+comprehensive application security or protection against every bypass.
+
+Pending: review and publish the documentation, validate its CI run,
+integrate PR #26 after authorization, verify the main push run,
+synchronize main and close issue #14. Step 22 is not yet completed.

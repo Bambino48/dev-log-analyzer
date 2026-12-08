@@ -30,8 +30,16 @@ guarantee that all vulnerabilities have been eliminated.
 
 DevLogAnalyzer is currently in its initial development stage.
 
-No executable application, public API or production deployment is
-currently available.
+A local development JAR and automated tests exist. Complete log analysis
+functionality, a public API and production deployment are not available.
+
+Contribution CI has been validated on Linux. The active main ruleset
+requires the GitHub Actions quality check, strict branch freshness and
+no bypass actors. The workflow uses SHA-pinned actions, read-only
+repository permissions and no persisted checkout credentials. Only
+approved verification reports may be uploaded; use synthetic test data.
+Workflow integration into main and its push validation remain pending.
+These controls do not certify application security or supply-chain integrity.
 
 Security controls described in this document will be implemented
 and verified progressively according to the development roadmap.

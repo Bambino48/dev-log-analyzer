@@ -9,7 +9,7 @@ for published software releases.
 ## [Unreleased]
 
 The project is establishing its V1 Java foundation and local automated
-verification. No release has been published.
+verification and continuous integration. No release has been published.
 
 ### Added
 
@@ -36,6 +36,8 @@ verification. No release has been published.
 - Integrated JaCoCo reporting and blocking coverage checks (DEVLOG-QG-001).
 - Added local coverage evidence and report validation through Maven Enforcer.
 - Added a SpotBugs exclusion configuration as part of the test contribution.
+- Added a GitHub Actions CI workflow in PR #26, validated on Ubuntu 24.04
+  with Java 21, Maven Wrapper, 193 tests and verification artifacts.
 
 ### Changed
 
@@ -45,6 +47,8 @@ verification. No release has been published.
 
 - Consolidated the development documentation around functional deliveries.
 - Protected approved coverage thresholds against tested command-line overrides.
+- Configured the active main ruleset to require the GitHub Actions quality
+  check with strict branch freshness and no bypass actors.
 - Removed the unintended 10,000-byte coverage evidence/report size ceiling.
 
 ### Security
@@ -71,5 +75,6 @@ verification. No release has been published.
 
 No software release has been published yet.
 
-Local automated testing is operational. Functional implementation,
-CI enforcement and production deployment remain incremental work.
+Local automated testing and contribution CI are operational. Integration
+of PR #26 and the main push run remain pending. Functional implementation
+and production deployment remain incremental work.

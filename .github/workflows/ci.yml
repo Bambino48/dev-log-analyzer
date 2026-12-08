@@ -1,0 +1,96 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: Java 21 - Build and Quality Gates
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      # ---------------------------------------------------------
+      # 1. Secure repository checkout
+      # ---------------------------------------------------------
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      # ---------------------------------------------------------
+      # 2. Configure the Java development environment
+      # ---------------------------------------------------------
+      - name: Set up Java 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          java-package: jdk
+          architecture: x64
+          check-latest: false
+
+      # ---------------------------------------------------------
+      # 3. Verify the build environment
+      # ---------------------------------------------------------
+      - name: Verify development environment
+        run: |
+          java -version
+          javac -version
+          test -x ./mvnw
+          ./mvnw --version
+
+      # ---------------------------------------------------------
+      # 4. Execute the mandatory Maven verification lifecycle
+      # ---------------------------------------------------------
+      - name: Build, test and enforce quality gates
+        run: |
+          ./mvnw \
+            --batch-mode \
+            --no-transfer-progress \
+            clean verify
+
+      # ---------------------------------------------------------
+      # 5. Preserve verification evidence
+      # ---------------------------------------------------------
+      - name: Upload verification reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verification-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            target/surefire-reports/TEST-*.xml
+            target/coverage/jacoco/
+            target/checkstyle-result.xml
+            target/pmd.xml
+            target/spotbugsXml.xml
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 6
+          include-hidden-files: false

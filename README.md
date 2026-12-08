@@ -26,7 +26,7 @@ performance, security, automated testing and operational reliability.
 
 ## Project Status
 
-**Current status:** V1 — Java foundation and automated verification.
+**Current status:** V1 — Java foundation and continuous integration validation.
 
 The Maven project, core models, application contracts and startup
 entry point are implemented. The local build produces a development JAR;
@@ -41,7 +41,9 @@ The earlier measured baseline was 100% for all six JaCoCo metrics;
 the final build log confirms thresholds, not exact final percentages.
 Remaining limitations: negative testing of missing/empty final reports,
 exhaustive execution-data/bytecode consistency, complete distribution
-license compliance, PMD auxiliary-classpath warning, and CI enforcement.
+license compliance and PMD auxiliary-classpath warning. CI has been
+validated on the contribution branch; integration into main and its push
+trigger remain pending.
 These results do not certify application security or all Maven bypasses.
 
 ## Problem Statement
@@ -322,7 +324,7 @@ Windows PowerShell:
 .\mvnw.cmd --batch-mode --no-transfer-progress --strict-checksums clean verify
 ```
 
-Linux and macOS (commands provided; cross-platform execution not yet verified):
+Linux and macOS (Linux CI verified; macOS not yet verified):
 
 ```bash
 ./mvnw --batch-mode --no-transfer-progress --strict-checksums clean verify
@@ -534,7 +536,21 @@ and follow the requirements defined in
 [Code Quality and Build Governance](docs/quality/code-quality.md).
 
 Application testing and local coverage enforcement are operational.
-CI enforcement and additional test categories remain planned.
+
+### Continuous Integration
+
+GitHub Actions runs `.github/workflows/ci.yml` on Ubuntu 24.04 with
+Temurin Java 21 and Maven Wrapper 3.10.2. The required check is
+`Java 21 - Build and Quality Gates`. The workflow executes
+`./mvnw --batch-mode --no-transfer-progress clean verify` and retains
+available verification reports for 14 days.
+
+PR #26 run 48009357644 passed 193 tests and measured 100% for all six
+JaCoCo metrics. Negative runs demonstrated test failure and an observed
+merge block without the draft restriction. The active main ruleset
+requires the check from GitHub Actions, strict freshness and no bypass
+actors. Workflow integration and the post-merge main run remain pending.
+Additional test categories remain planned.
 
 ## License
 

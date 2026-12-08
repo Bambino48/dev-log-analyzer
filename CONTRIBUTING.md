@@ -115,8 +115,8 @@ Linux and macOS:
 ./mvnw clean verify
 ```
 
-The Windows command has been validated locally; cross-platform
-verification remains pending.
+Windows local verification and Linux CI verification have succeeded.
+macOS execution remains unverified.
 
 Do not claim a successful build without executing the applicable
 verification command.
@@ -228,9 +228,10 @@ During individual development, independent approval is not required
 by the initial review-count setting. Documented self-review remains
 necessary and must not be represented as independent approval.
 
-Mandatory server-side commit signature verification and automated
-status checks will be introduced after their respective prerequisites
-have been validated.
+The active ruleset requires `Java 21 - Build and Quality Gates` from
+GitHub Actions and an up-to-date contribution branch. No bypass actors
+are configured. Mandatory server-side commit signature enforcement
+remains pending; signed contributions are still required by project policy.
 
 The initial repository setup was completed through a separate
 approved initialization workflow. Historical initialization commits
@@ -741,8 +742,14 @@ to the project roadmap:
 
 - Architecture verification.
 - Additional security analysis.
-- Continuous integration.
-- Automated cross-platform verification.
+- Additional cross-platform verification beyond the validated Windows
+  and Linux environments.
+
+The CI contribution workflow is operational: it runs the Maven Wrapper
+`clean verify` on Ubuntu 24.04 with Java 21 and retains available reports
+for 14 days. A successful required check is mandatory before merging.
+Review CI failures rather than disabling controls. Integration of PR #26
+and the subsequent main push run remain pending at this checkpoint.
 
 Do not claim that a planned control is operational before its
 configuration and behavior have been verified.
