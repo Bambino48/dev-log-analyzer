@@ -6,11 +6,11 @@
 | ------------------- | -------------------------------- |
 | Project             | DevLogAnalyzer                   |
 | Development version | V1                               |
-| Document version    | 1.2                              |
+| Document version    | 1.3                              |
 | Roadmap step        | 14                               |
 | Related issue       | #6                               |
 | Status              | Approved                         |
-| Last updated        | 2026-12-07                       |
+| Last updated        | 2026-12-08                       |
 | Architecture style  | Pragmatic Hexagonal Architecture |
 | Build structure     | Single Maven module              |
 
@@ -924,6 +924,20 @@ at the appropriate development stage.
 V1 does not require containers, cloud infrastructure
 or distributed deployment.
 
+### 23.1. Continuous Integration
+
+The contribution workflow `.github/workflows/ci.yml` runs on Ubuntu
+24.04 with Temurin Java 21 and Maven Wrapper 3.10.2. Maven remains the
+source of truth for tests, coverage and static analysis. The workflow
+uses SHA-pinned actions, read-only repository permissions, no persisted
+checkout credentials, a 15-minute timeout and 14-day report retention.
+It triggers on pull requests to main, pushes to main and manual dispatch.
+The active main ruleset requires the named GitHub Actions check with
+strict freshness and no bypass actors. PR #26 validated nominal CI;
+PR #27 validated intentional failure and observed merge blocking.
+Integration and post-merge push validation remain pending. CI is a
+build-time concern and adds no runtime dependency to V1.
+
 ## 24. Architectural Evolution
 
 | Version | Planned direction                                  |
@@ -1063,3 +1077,5 @@ completion or operational security effectiveness.
 | ------- | ---------- | ---------------------------------------------------------- |
 | 1.0     | 2026-12-03 | Initial approved V1 software architecture                  |
 | 1.1     | 2026-12-03 | Align search processing flow with security control MIT-020 |
+| 1.2     | 2026-12-07 | Local testing and quality gate documentation checkpoint |
+| 1.3     | 2026-12-08 | Document validated contribution CI and strict merge protection |
