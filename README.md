@@ -26,25 +26,28 @@ performance, security, automated testing and operational reliability.
 
 ## Project Status
 
-**Current status:** V1 — Java foundation and continuous integration validation.
+**Current status:** V1 — Step 23, bounded log ingestion (M02), locally verified; integration pending.
 
-The Maven project, core models, application contracts and startup
-entry point are implemented. The local build produces a development JAR;
-complete log ingestion, parsing and analysis workflows remain planned.
-No public release, production deployment or public API is claimed.
+The Maven foundation, core models, application contracts and startup entry
+point are integrated in main. The working contribution implements a
+read-only filesystem adapter with progressive, bounded UTF-8 reading.
+Parsing, analysis orchestration, report generation and complete CLI wiring
+remain future work. No public release or production deployment exists.
 
-The 11 original negative scenarios and three threshold override tests
-passed during the local validation campaign. The final nominal build
-passed on 2026-12-07 at 19:44:57 UTC (39.308 s), with 193 tests,
-zero failures, errors or skips, and nine measurable JaCoCo classes.
-The earlier measured baseline was 100% for all six JaCoCo metrics;
-the final build log confirms thresholds, not exact final percentages.
-Remaining limitations: negative testing of missing/empty final reports,
-exhaustive execution-data/bytecode consistency, complete distribution
-license compliance and PMD auxiliary-classpath warning. CI has been
-validated on the contribution branch; integration into main and its push
-trigger remain pending.
-These results do not certify application security or all Maven bypasses.
+The local Windows build on 2026-12-09 passed 312 of 317 tests, with five
+symbolic-link tests skipped. A separate resource campaign passed all six
+resource tests under a 256 MiB maximum JVM heap. The subsequent native
+Linux (Ubuntu 24.04.5 LTS, WSL 2, ext4) build on 2026-12-10 passed all
+321 tests with no failures, errors or skips. All six JaCoCo metrics were
+100% on Linux. The 55 Java source files matched the Windows workspace.
+The four Linux-specific tests were added after the Windows build;
+verification of the final Windows contribution and GitHub CI is pending.
+
+Step 22 was completed on 2026-12-08: PR #26 merged and main push run
+48061769828 succeeded. These results do not certify application security,
+complete dependency compliance or protection against every build bypass.
+See [development progress](docs/learning/PROGRESS.md) for the evidence and
+remaining limitations.
 
 ## Problem Statement
 
@@ -86,7 +89,7 @@ The primary objectives of DevLogAnalyzer are to:
 | Capability                       | Target version | Status                                      |
 | -------------------------------- | -------------- | ------------------------------------------- |
 | Command-line application         | V1             | Foundation implemented                      |
-| Log file ingestion               | V1             | Planned                                     |
+| Log file ingestion               | V1             | Adapter implemented; locally verified      |
 | Log parsing                      | V1             | Planned                                     |
 | Log level classification         | V1             | Severity model implemented; parsing planned |
 | Filtering and searching          | V1             | Planned                                     |
@@ -316,6 +319,11 @@ dev-log-analyzer/
 Use Java 21 LTS, Git and the repository Maven Wrapper. Configure Java
 at project level. Maven 3.10.2 was observed in the local validation.
 
+On Linux, install `unzip` before invoking the Maven Wrapper. Its current
+ZIP checksum must remain enabled; the shell wrapper can otherwise fall
+back to a TAR archive with a different checksum. Run POSIX permission
+tests as a non-root user on a native Linux filesystem.
+
 ### Build and Verify
 
 Windows PowerShell:
@@ -324,7 +332,7 @@ Windows PowerShell:
 .\mvnw.cmd --batch-mode --no-transfer-progress --strict-checksums clean verify
 ```
 
-Linux and macOS (Linux CI verified; macOS not yet verified):
+Linux and macOS (Linux locally verified; macOS not yet verified):
 
 ```bash
 ./mvnw --batch-mode --no-transfer-progress --strict-checksums clean verify
@@ -380,7 +388,12 @@ DevLogAnalyzer adopts a security-by-design approach.
 
 Log files must be treated as potentially sensitive and untrusted input.
 
-The planned security considerations include:
+The M02 adapter enforces a 100 MiB input limit, a 16384 UTF-16 code-unit
+physical line limit and strict UTF-8 decoding. It rejects detectable
+unsupported filesystem objects and opens files read-only. Filesystem
+races remain possible; see SECURITY.md for restrictions.
+
+Current and planned security considerations include:
 
 - Input validation.
 - File size restrictions.
@@ -453,8 +466,8 @@ main
 ```
 
 The initial branch protection configuration has been verified.
-Operational verification of the complete contribution workflow
-is in progress.
+The step 22 contribution and post-merge CI workflow have been verified
+within the recorded scope.
 
 ### Commit Conventions
 
@@ -549,7 +562,8 @@ PR #26 run 48009357644 passed 193 tests and measured 100% for all six
 JaCoCo metrics. Negative runs demonstrated test failure and an observed
 merge block without the draft restriction. The active main ruleset
 requires the check from GitHub Actions, strict freshness and no bypass
-actors. Workflow integration and the post-merge main run remain pending.
+actors. PR #26 was integrated on 2026-12-08; main push run 48061769828
+succeeded. M02 contribution CI remains pending.
 Additional test categories remain planned.
 
 ## License
@@ -575,3 +589,25 @@ GitHub: [Bambino48](https://github.com/Bambino48)
 DevLogAnalyzer is being developed as a long-term software engineering
 project with an emphasis on learning, practical implementation and
 professional engineering standards.
+
+### M02 Cross-Platform Validation Checkpoint
+
+The final Windows verification on 2026-12-12 completed successfully
+with 321 discovered tests, 312 passed, nine skipped, and no failures
+or errors.
+
+Global coverage was 99.0366% for instructions, 97.3214% for branches,
+and 99.1870% for lines. All DEVLOG-QG-001 thresholds were met.
+
+The earlier Linux verification completed with all 321 tests passing
+and 100% coverage across all six JaCoCo counter types.
+
+The hardened symbolic-link test revision was subsequently verified
+on Windows and Linux on 2026-12-12. Both builds succeeded.
+
+Windows recorded 312 passing tests and nine expected skips.
+Linux recorded 321 passing tests, zero skips and 100% coverage
+across all six JaCoCo counter types.
+
+All 66 inventoried source and build configuration files matched
+between both platforms and remained unchanged during verification.

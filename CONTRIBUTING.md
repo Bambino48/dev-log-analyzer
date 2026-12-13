@@ -25,8 +25,8 @@ The GitHub repository and its initial branch protection rules are
 configured. Contributions must follow the protected GitHub workflow
 described in this document.
 
-The workflow is undergoing operational validation. Additional quality
-and security gates will be introduced progressively.
+Step 22 contribution and post-merge CI validation are complete.
+Additional quality and security gates will be introduced progressively.
 
 ## 2. Contribution Principles
 
@@ -116,7 +116,22 @@ Linux and macOS:
 ```
 
 Windows local verification and Linux CI verification have succeeded.
+M02 also passed a native Linux WSL 2/ext4 build with all 321 tests and no
+skips. Its final Windows build and contribution CI remain pending.
 macOS execution remains unverified.
+
+For Linux validation, install a native Java 21 JDK and `unzip`. Use the
+repository Maven Wrapper, not a Windows Maven executable inherited in
+WSL. Preserve the ZIP distribution SHA-256; do not disable verification
+if the wrapper selects a different archive. Run as a non-root user on
+a native filesystem for POSIX tests; `mkfifo` must be available. Keep
+Windows and Linux build outputs separate. Do not silently accept skipped
+security scenarios on the reference Linux environment.
+
+Use a session-specific Java environment. An inherited JAVA_TOOL_OPTIONS
+variable (even an empty one) can emit JVM diagnostics and invalidate the
+isolated startup test. Remove it from the test session when appropriate;
+do not change persistent system settings or weaken the startup contract.
 
 Do not claim a successful build without executing the applicable
 verification command.
@@ -748,8 +763,8 @@ to the project roadmap:
 The CI contribution workflow is operational: it runs the Maven Wrapper
 `clean verify` on Ubuntu 24.04 with Java 21 and retains available reports
 for 14 days. A successful required check is mandatory before merging.
-Review CI failures rather than disabling controls. Integration of PR #26
-and the subsequent main push run remain pending at this checkpoint.
+Review CI failures rather than disabling controls. PR #26 was integrated
+on 2026-12-08 and main push run 48061769828 succeeded. M02 CI is pending.
 
 Do not claim that a planned control is operational before its
 configuration and behavior have been verified.
@@ -922,3 +937,24 @@ Document important decisions.
 
 Prioritize maintainability, reliability and security over
 artificial development speed.
+
+### M02 Platform-Specific Security Tests
+
+Review skipped test inventories rather than relying exclusively on
+the Maven build exit code.
+
+The hardened M02 revision achieved 321 passing tests on Linux
+on 2026-12-12, with no failures, errors, or skips.
+
+For this contribution, preserve that acceptance baseline.
+Future contributions must satisfy their applicable test inventory
+and security acceptance requirements.
+
+Symbolic-link fixture creation failures must fail the affected tests
+on Linux. Windows filesystem exceptions may conditionally skip
+symbolic-link fixtures.
+
+The four POSIX-specific scenarios are restricted to Linux.
+
+Do not disable tests or weaken DEVLOG-QG-001 to obtain a successful
+build.

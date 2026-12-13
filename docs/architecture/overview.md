@@ -6,11 +6,11 @@
 | ------------------- | -------------------------------- |
 | Project             | DevLogAnalyzer                   |
 | Development version | V1                               |
-| Document version    | 1.3                              |
+| Document version    | 1.4                              |
 | Roadmap step        | 14                               |
 | Related issue       | #6                               |
 | Status              | Approved                         |
-| Last updated        | 2026-12-08                       |
+| Last updated        | 2026-12-12                       |
 | Architecture style  | Pragmatic Hexagonal Architecture |
 | Build structure     | Single Maven module              |
 
@@ -25,8 +25,8 @@ security boundaries and architectural evolution principles.
 The architecture supports the approved software requirements,
 functional specifications and technical specifications.
 
-It describes the intended software organization rather than
-an already implemented system.
+It describes the intended V1 organization and explicitly identifies
+implemented components at the M02 local verification checkpoint.
 
 ## 3. Architectural Drivers
 
@@ -475,6 +475,39 @@ It must:
 
 The adapter must not calculate business statistics.
 
+#### M02 Implementation Checkpoint
+
+The locally verified filesystem implementation preserves the existing
+`LogSource.open(Path)` and `LogLineReader.readNext()` contracts. The
+caller owns the returned reader and must close it.
+
+```mermaid
+flowchart TD
+    PORT["LogSource port"] --> SOURCE["FileLogSource"]
+    SOURCE --> VALIDATOR["FileSourceValidator"]
+    SOURCE --> CHANNEL["Read-only channel"]
+    CHANNEL --> BYTES["BoundedInputStream"]
+    BYTES --> DECODER["Strict UTF-8 decoder"]
+    DECODER --> READER["BoundedLogReader"]
+    READER --> RAW["RawLogLine / EOF"]
+```
+
+`FileSourceValidator` checks path components, file type, accessibility
+and metadata size. `FileLogSource` opens the channel and rechecks type,
+file keys and size; its internal `FileAccess` boundary supports controlled
+failure tests without changing the public ports. `BoundedInputStream`
+counts bytes and probes one extra byte at the limit without delivering it.
+`BoundedLogReader` incrementally assembles physical lines, handles LF,
+CRLF, one initial BOM and final unterminated lines, and returns numbered
+`RawLogLine` instances or EOF. Empty files produce no lines. Fatal read
+errors are terminal. `InputResourceLimitException` is an application-owned
+`IOException` subtype for resource-limit violations.
+
+These components do not parse log entries, redact secrets, calculate
+statistics or map CLI exit codes. Metadata rechecks do not establish
+atomic file identity, a snapshot or a sandbox. See the security policy
+for remaining filesystem races and safe operating assumptions.
+
 ### 13.3. Parsing Adapter
 
 The parser converts a bounded physical line into a
@@ -872,8 +905,9 @@ Important limits include:
 - Maximum recurring error groups of 10000.
 - Maximum retained recurring message data of 16 MiB.
 
-The architecture does not claim that these targets
-have already been achieved.
+The M02 input and line limits are locally verified. The reference heap
+was verified for six Windows resource tests, not total process memory.
+The search and aggregation limits remain future implementation targets.
 
 ## 22. Testing Architecture
 
@@ -935,8 +969,9 @@ It triggers on pull requests to main, pushes to main and manual dispatch.
 The active main ruleset requires the named GitHub Actions check with
 strict freshness and no bypass actors. PR #26 validated nominal CI;
 PR #27 validated intentional failure and observed merge blocking.
-Integration and post-merge push validation remain pending. CI is a
-build-time concern and adds no runtime dependency to V1.
+PR #26 was integrated on 2026-12-08; main push run 48061769828 passed.
+M02 contribution CI is pending. CI is a build-time concern and adds
+no runtime dependency to V1.
 
 ## 24. Architectural Evolution
 
@@ -1079,3 +1114,4 @@ completion or operational security effectiveness.
 | 1.1     | 2026-12-03 | Align search processing flow with security control MIT-020 |
 | 1.2     | 2026-12-07 | Local testing and quality gate documentation checkpoint |
 | 1.3     | 2026-12-08 | Document validated contribution CI and strict merge protection |
+| 1.4     | 2026-12-12 | Document M02 local implementation and step 22 closure      |
