@@ -70,27 +70,27 @@ release numbers.
 | Property | Current state |
 | --- | --- |
 | Active version | V1 |
-| Active phase | C - Java Project Initialization |
-| Active roadmap step | 22 - Continuous integration |
-| Active delivery | L22-C - Documentation and integration |
-| Last completed roadmap step (carried forward) | 21 |
-| Completed roadmap steps (carried forward) | 21/225 (9.33%) |
-| Completed V1 steps (carried forward) | 21/50 (42%) |
-| Active Git branch | ci/14-github-actions |
-| Latest integrated main commit | bdc3040a502f8012ae02eb7c64e7178328240207 |
+| Last completed phase | C - Java Project Initialization |
+| Active roadmap step | 23 - Bounded log ingestion |
+| Active delivery | M02-D - Documentation and integration |
+| Last completed roadmap step | 22 |
+| Completed roadmap steps | 22/225 (9.78%) |
+| Completed V1 steps | 22/50 (44%) |
+| Active Git branch | feat/23-bounded-log-ingestion |
+| Latest integrated main commit | da191cb0acfdf54cb5ee9b52cc7b040e88a79947 |
 | GitHub plan target | Free only |
 | Published releases | 0 recorded |
-| Application source code | Foundation implemented |
-| Maven project | Operational locally |
-| Application tests | 193 passing on Windows and Linux CI |
-| CI/CD pipeline | PR CI verified; strict required check active; main push pending |
+| Application source code | Foundation integrated; M02 adapter locally verified |
+| Maven project | Operational on Windows and native Linux |
+| Application tests | 321 passed on native Linux; final Windows build pending |
+| CI/CD pipeline | Step 22 integrated; main push verified; M02 CI pending |
 | Production deployment | Not available |
 
-Step 21 was integrated through PR #25 on 2026-12-07; issue #13 is
-closed. Intermediate Git integration records are not reconstructed.
-L22-A and L22-B are verified. L22-C is in progress; PR #26 integration,
-main push verification and issue #14 closure remain pending.
-The next functional milestone is M02 (bounded log ingestion).
+Step 21 was integrated through PR #25; issue #13 closed. Step 22 was
+integrated through PR #26; issue #14 closed. Phase C is complete. The
+maintainer approved the transition to M02. M02-A, M02-B and M02-C are
+locally verified; M02-D remains in progress. Historical integration
+records for intermediate steps have not been independently reconstructed.
 
 ## 5. Development Status Model
 
@@ -828,8 +828,8 @@ dev-log-analyzer/
 
 The local Git metadata directory is omitted from this listing.
 
-No application source directories or Maven build configuration
-have been introduced yet.
+This listing is historical. The Maven foundation and Java source
+structure are now present; see sections 4 and 22 for current status.
 
 ## 13. Security Status
 
@@ -853,7 +853,7 @@ have been introduced yet.
 | GitHub Actions restrictions and SHA pinning      | Enabled; configuration verified    |
 | Default workflow permissions                     | Read; PR approval disabled         |
 | SSH commit signing | Configured locally; first ordinary commit verified by GitHub |
-| Main branch ruleset | Active; four rules configured and verified |
+| Main branch ruleset | Active; five rules verified at step 22, strict CI check required |
 | Conversation resolution | Merge blocking observed on PR #1 |
 | Third-party review integration | Sourcery AI installation suspended; broad configured scope retained |
 
@@ -875,8 +875,8 @@ as OpenPGP-signed; independent local verification remains deferred.
 | Measure                           | Status  |
 | --------------------------------- | ------- |
 | Detailed threat model             | DOCUMENTED |
-| Secure file access                | PLANNED |
-| File size and line length limits  | PLANNED |
+| Secure file access                | VERIFIED locally (M02 scope; residual races) |
+| File size and line length limits  | VERIFIED locally (M02) |
 | Secure parsing                    | PLANNED |
 | Malformed input handling          | PLANNED |
 | Safe output generation            | PLANNED |
@@ -938,7 +938,7 @@ project-specific Java configuration strategy.
 | OPT-PEND-001 | Remaining operational protection rejection tests | DEFERRED |
 | OPT-PEND-002 | Isolated experimental GitHub laboratory | DEFERRED |
 | OPT-PEND-003 | Mandatory server-side commit signatures | DEFERRED |
-| CI-PEND-001 | Required CI quality gates | VERIFIED (contribution CI); main push pending |
+| CI-PEND-001 | Required CI quality gates | VERIFIED (step 22 contribution and main push) |
 
 Deferred work must not be counted as completed.
 
@@ -956,7 +956,7 @@ in section 22; later decisions remain subject to their applicable scope.
 | PEND-001 | Remote repository visibility: PUBLIC        | RESOLVED |
 | PEND-002 | Detailed Java package architecture          | RESOLVED (ADR-001/002) |
 | PEND-003 | Supported initial log formats               | RESOLVED (V1 specifications) |
-| PEND-004 | File-processing resource limits             | RESOLVED (verification pending) |
+| PEND-004 | File-processing resource limits             | RESOLVED (M02 input and line limits locally verified) |
 | PEND-005 | Initial application dependencies            | PENDING |
 | PEND-006 | Test and quality-gate tooling configuration | PENDING |
 | PEND-007 | First software release number               | PENDING |
@@ -970,7 +970,7 @@ stage rather than through speculative implementation.
 ## 17. Upcoming Development Stages
 
 Phase A is complete within its recorded scope. Remaining protection
-experiments are deferred. The current session has advanced to step 22;
+experiments are deferred. The current session has advanced to step 23;
 intermediate Git integration records for steps 16-20 have not been
 independently reconstructed. See section 4 for the carried-forward state.
 
@@ -1089,19 +1089,21 @@ without duplicating sensitive or unnecessarily large logs.
 
 ## 21. Current Checkpoint
 
-Current activity: V1 / Phase C / Step 22 / L22-C (IN_PROGRESS).
+Current activity: V1 / Step 23 / M02-D (IN_PROGRESS).
 
-Current branch: `ci/14-github-actions`; related issue #14; PR #26.
-Step 21 is integrated in main. Contribution CI and strict protection
-are verified; the experimental PR #27 is closed without merging.
+Current branch: `feat/23-bounded-log-ingestion`. Phase C and step 22
+are completed. M02 ingestion is locally verified, not integrated.
+Native Linux: 321 tests passed, zero skips, all six coverage metrics
+100%. Java source parity: 55/55. See the latest record in section 22.
 
 ### Next Activity
 
-Review and sign the documentation contribution, publish it and confirm
-the resulting required CI check. Obtain authorization before squash
-merging PR #26. Verify the main push run, synchronize main and close
-issue #14 only after the applicable delivery checks pass.
-Then proceed to M02 (bounded log ingestion).
+Review the documentation diff, verify the final Windows contribution,
+review the remaining Linux test skip policy and confirm build configuration
+parity as applicable. Obtain authorization for signed commits, publication,
+PR review and merge. Verify the contribution CI and post-merge main run
+before recording step 23 as completed. Do not repeat validated audits
+without a relevant change or missing evidence.
 
 ### Authorization Boundary
 
@@ -2299,3 +2301,166 @@ comprehensive application security or protection against every bypass.
 Pending: review and publish the documentation, validate its CI run,
 integrate PR #26 after authorization, verify the main push run,
 synchronize main and close issue #14. Step 22 is not yet completed.
+
+### 2026-12-12 - Step 22 Closure and M02 Local Verification
+
+Step 22 and phase C were completed on 2026-12-08. PR #26 was squash
+merged at 12:38:44 UTC as `da191cb0acfdf54cb5ee9b52cc7b040e88a79947`.
+The parent and approved candidate tree were verified; GitHub reported
+a verified signature. Main push run 48061769828 succeeded, including
+`Java 21 - Build and Quality Gates`. Verification artifact metadata was
+confirmed (83555 bytes, not expired at inspection); contents were not
+re-extracted for that run. Issue #14 closed, main synchronized, temporary
+branches removed and the working tree was clean. The maintainer approved
+closure and M02 with the accelerated professional development method.
+This supersedes the preceding pending integration checkpoint.
+
+M02-A/B implemented `FileSourceValidator`, `BoundedInputStream`,
+`BoundedLogReader`, `FileLogSource` and `InputResourceLimitException`.
+Application ports remain unchanged. No new dependency or POM modification
+was required. M02-C added seven test classes (128 tests above the step 22
+baseline), covering stream and line limits, controlled channel failures,
+real 100 MiB files, source preservation, symbolic links and POSIX objects.
+
+Validation evidence:
+
+- Windows standard build, 2026-12-09 18:50:49 UTC, 53.294 s: 317 tests,
+  312 passed, five symbolic-link skips, zero failures/errors. All quality
+  gates passed. Coverage: instructions 1028/1038, branches 109/112,
+  lines 244/246, complexity 101/104, methods 48/48, classes 15/15.
+- Six resource tests passed with JVM maximum heap at most 256 MiB
+  (17.932 s). The full constrained build failed because JAVA_TOOL_OPTIONS
+  introduced a diagnostic in the isolated startup JVM; the resource
+  report was preserved and its SHA-256 verified. Removing the variable
+  allowed the standard build to pass. No startup assertion was weakened.
+- Native Linux WSL 2, Ubuntu 24.04.5 LTS, ext4, non-root, OpenJDK
+  21.0.13.1 and Maven Wrapper 3.10.2: build success on 2026-12-10 at
+  00:20:49 UTC (1 min 47 s). All 321 tests passed with zero failures,
+  errors or skips; nine filesystem security scenarios passed.
+- Linux JaCoCo: instructions 1038/1038, branches 112/112, lines 246/246,
+  complexity 104/104, methods 48/48 and classes 15/15 (100% each).
+  All DEVLOG-QG-001 thresholds passed. PMD and SpotBugs found no issues;
+  the historical PMD auxiliary-classpath warning remains.
+- 55 Java source files matched between Windows and Linux byte-for-byte
+  by SHA-256. Full build-configuration parity was not rechecked at this
+  final checkpoint. The Linux Maven Wrapper required unzip to retain
+  the configured ZIP distribution checksum; no integrity check was removed.
+- The four POSIX tests were added after the last complete Windows build.
+  Their Windows platform skips and final contribution CI remain to verify.
+
+Residual limitations: non-atomic filesystem checks and unavailable file
+keys, possible concurrent path substitution or blocking, no trusted-root
+sandbox or snapshot, native exception path exposure until CLI mapping,
+no full parser/analysis/output integration, no comprehensive performance
+benchmark or macOS validation. Linux symbolic-link fixtures were verified
+in this campaign; their broad conditional skip handling should be reviewed
+before delivery. Historical coverage-evidence, dependency inventory,
+license compliance and independent signature verification limitations
+remain open. A 100% coverage result is not a security certification.
+
+Current state: M02-D documentation prepared for review; step 23 is not
+completed or merged. No software release has been published.
+
+### 2026-12-12 - M02 Final Windows Verification and Review
+
+The final Windows clean verify completed successfully at 17:56:16 UTC
+before the subsequent symbolic-link test hardening.
+
+- 40 production source files and 15 test source files compiled.
+- Spotless: 55 compliant Java files.
+- Checkstyle: zero violations.
+- PMD: zero violations and errors; auxiliary classpath warning retained.
+- SpotBugs: zero bugs and errors.
+- Surefire: 15 suites, 321 tests, 312 passed, nine skipped,
+  zero failures and zero errors.
+- Five symbolic-link scenarios and four Linux-specific POSIX scenarios
+  were skipped on Windows.
+- JaCoCo instructions: 1028/1038 (99.0366%).
+- JaCoCo branches: 109/112 (97.3214%).
+- JaCoCo lines: 244/246 (99.1870%).
+- JaCoCo complexity: 101/104 (97.1154%).
+- JaCoCo methods: 48/48 (100%).
+- JaCoCo classes: 15/15 (100%).
+- DEVLOG-QG-001: all mandatory thresholds passed.
+
+The earlier Linux verification recorded 321 passing tests without
+skips and 100% coverage across all six counter types.
+
+The contribution was staged with 19 files and candidate tree
+`84ed60d500447bbb3b15d2b5837271e0fa1583dd`.
+
+During the subsequent review, M02-REV-001 identified that symbolic-link
+fixture errors could be converted into skipped tests on Linux.
+
+The two affected test helpers were hardened. Filesystem exceptions
+are propagated on Linux; conditional skipping is restricted to
+Windows filesystem exceptions. Production source files remain
+unchanged.
+
+The original candidate tree is superseded once the review corrections
+are staged. The updated candidate requires behavioral verification.
+
+Remaining review obligations:
+
+- Validate the hardened test suite on Windows and Linux.
+- Verify relevant build configuration parity.
+- Review the final contribution and create a signed commit.
+- Publish the contribution and validate the required CI check.
+- Obtain authorization before integration.
+
+Step 22 remains completed. Step 23 remains in progress.
+
+### 2026-12-12 - M02 Hardened Revision Final Validation
+
+The hardened symbolic-link test revision completed final verification
+on both platforms.
+
+Windows clean verify completed at 21:33:29 UTC in 74 seconds.
+Linux clean verify completed at 21:50:34 UTC in 77 seconds.
+
+| Metric | Windows | Linux |
+| --- | ---: | ---: |
+| Test suites | 15 | 15 |
+| Tests discovered | 321 | 321 |
+| Passed | 312 | 321 |
+| Failures | 0 | 0 |
+| Errors | 0 | 0 |
+| Skipped | 9 | 0 |
+| Instruction coverage | 99.0366% | 100% |
+| Branch coverage | 97.3214% | 100% |
+| Line coverage | 99.1870% | 100% |
+| Complexity coverage | 97.1154% | 100% |
+| Method coverage | 100% | 100% |
+| Class coverage | 100% | 100% |
+
+Both builds passed all configured quality gates. Spotless verified
+55 Java files; Checkstyle and PMD reported zero violations;
+SpotBugs reported zero bugs and errors.
+
+The SHA-256 manifest covered 55 Java sources and 11 build-related
+files. All 66 entries matched on Windows and Linux and remained
+unchanged during their respective final verification builds.
+
+Manifest SHA-256:
+
+`0AE5B18F0EF96A54817F0834C3B3E86F708C35537A3EA7345E0AFC73DAC70BCF`
+
+M02-REV-001: behavioral verification completed on both platforms.
+M02-REV-002: documentation consolidation completed.
+M02-REV-003: parity verified for all 66 inventoried files.
+M02-REV-004: PMD auxiliary classpath warning remains documented.
+
+Residual filesystem race risks and the broad Windows filesystem
+exception category remain known limitations. Complete environment
+equivalence and exhaustive security compliance are not established.
+
+Local technical verification of M02 is complete.
+Signed commit, remote publication, pull request CI verification
+and authorized integration remain pending.
+
+This checkpoint supersedes earlier pending behavioral validation
+statements without rewriting historical evidence.
+
+Roadmap status: 22/225 completed (9.78%).
+V1 status: 22/50 completed (44%).
+Step 23 remains in progress until authorized integration.

@@ -38,6 +38,11 @@ verification and continuous integration. No release has been published.
 - Added a SpotBugs exclusion configuration as part of the test contribution.
 - Added a GitHub Actions CI workflow in PR #26, validated on Ubuntu 24.04
   with Java 21, Maven Wrapper, 193 tests and verification artifacts.
+- Implemented the M02 filesystem adapter and application resource-limit
+  exception, preserving the existing application ports.
+- Added 128 automated tests covering bounded reading, resource limits,
+  filesystem failures and native Linux security scenarios. The local
+  Linux suite passed all 321 tests with no skips.
 
 ### Changed
 
@@ -52,6 +57,13 @@ verification and continuous integration. No release has been published.
 - Removed the unintended 10,000-byte coverage evidence/report size ceiling.
 
 ### Security
+
+- Added read-only regular-file validation, detectable symbolic-link and
+  special-object rejection, strict UTF-8 decoding and bounded physical lines.
+- Enforced the 100 MiB input budget during reading, including detection
+  of growth after opening, and terminal failure after limit violations.
+- Documented residual filesystem race risks; no atomic snapshot or
+  comprehensive filesystem isolation is claimed.
 
 - Defined initial repository exclusion rules for sensitive and
   machine-specific files.
@@ -75,6 +87,6 @@ verification and continuous integration. No release has been published.
 
 No software release has been published yet.
 
-Local automated testing and contribution CI are operational. Integration
-of PR #26 and the main push run remain pending. Functional implementation
-and production deployment remain incremental work.
+Local automated testing and CI are operational. PR #26 was merged and
+main push run 48061769828 succeeded. M02 is locally verified and awaits
+contribution review and CI. No production deployment is available.

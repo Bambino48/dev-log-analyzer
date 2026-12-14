@@ -38,7 +38,8 @@ requires the GitHub Actions quality check, strict branch freshness and
 no bypass actors. The workflow uses SHA-pinned actions, read-only
 repository permissions and no persisted checkout credentials. Only
 approved verification reports may be uploaded; use synthetic test data.
-Workflow integration into main and its push validation remain pending.
+PR #26 was merged on 2026-12-08 and main push run 48061769828 succeeded.
+M02 is locally verified; its contribution CI remains pending.
 These controls do not certify application security or supply-chain integrity.
 
 Security controls described in this document will be implemented
@@ -397,6 +398,45 @@ Do not execute commands, scripts or code extracted from log files.
 
 Do not interpret embedded instructions as trusted application
 instructions.
+
+### 11.7. M02 Implemented Controls and Residual Risks
+
+The filesystem adapter validates regular, readable files and rejects
+symbolic links and other unsupported path components where detectable.
+It opens a read-only channel with `NOFOLLOW_LINKS`, rechecks metadata
+and compares file keys when available. These checks reduce exposure but
+are not atomic and do not establish descriptor identity or a snapshot.
+Parent replacement, reparse points, unavailable file keys, concurrent
+mutation and a race involving a special object may still defeat checks
+or cause blocking. The adapter does not establish a trusted-directory
+sandbox or provide a general authorization mechanism.
+
+Use only authorized local files in directories protected from hostile
+concurrent modification, and run without elevated privileges. Do not
+expose this adapter directly to arbitrary remote paths or hostile shared
+filesystem locations without additional controls.
+
+The input budget is 104857600 bytes (100 MiB). Metadata is checked before
+reading; a bounded stream enforces the budget during reading and probes
+at most one additional byte to distinguish exact-limit EOF from overflow.
+The extra byte is not delivered to the decoder. The line budget is 16384
+UTF-16 code units excluding LF or CRLF terminators. UTF-8 decoding reports
+malformed input; only one initial BOM is ignored. An isolated CR is not a
+line separator. Fatal I/O, encoding or limit errors prevent further reads;
+the caller must close its reader. Acquired channels are closed on failed
+initialization. The input is not intentionally modified.
+
+Native filesystem exceptions may contain paths; safe CLI diagnostic
+translation, exit-code mapping and protected output remain integration
+obligations. Raw lines are untrusted and potentially sensitive. No
+redaction, full CLI security or comprehensive race prevention is claimed.
+
+Local Linux validation covered all 321 tests, including five symbolic-link
+and four POSIX scenarios, without skips. Windows resource tests verified
+100 MiB reading with a maximum JVM heap of 256 MiB, overflow detection and
+source SHA-256 preservation. This is not a process-memory or throughput
+guarantee. Keep the documented residual risks open for review before any
+broader trust boundary or production deployment.
 
 ## 12. Log Privacy and Data Protection
 
@@ -821,3 +861,31 @@ Never conceal security defects.
 
 Security is a continuous engineering responsibility throughout
 the DevLogAnalyzer lifecycle.
+
+### M02 Symbolic-Link Verification Hardening
+
+Symbolic-link fixture creation failures must not silently skip
+security tests on Linux.
+
+The test helpers propagate filesystem exceptions on Linux and other
+non-Windows platforms. On Windows, filesystem exceptions during
+symbolic-link fixture creation may conditionally skip the affected
+tests because the required capability may be unavailable.
+
+Unsupported operations, security exceptions, and other unexpected
+exceptions are not automatically converted into skipped tests.
+
+The Windows filesystem exception category remains broader than
+permission-related failures alone. This is a known verification
+limitation.
+
+This change strengthens test reliability without modifying production
+filesystem controls.
+
+The hardened revision was verified on Windows and Linux on
+2026-12-12. Linux executed all 321 tests without skips, including
+the five symbolic-link and four POSIX-specific security scenarios.
+Windows recorded nine expected platform-related skips.
+
+These results do not establish complete protection against
+filesystem races or exhaustive security compliance.
