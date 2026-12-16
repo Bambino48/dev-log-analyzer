@@ -60,11 +60,7 @@ jobs:
       # 3. Verify the build environment
       # ---------------------------------------------------------
       - name: Verify development environment
-        run: |
-          java -version
-          javac -version
-          test -x ./mvnw
-          ./mvnw --version
+        run: bash .github/scripts/bootstrap-maven.sh
 
       # ---------------------------------------------------------
       # 4. Execute the mandatory Maven verification lifecycle
