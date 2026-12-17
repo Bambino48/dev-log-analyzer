@@ -970,7 +970,7 @@ The active main ruleset requires the named GitHub Actions check with
 strict freshness and no bypass actors. PR #26 validated nominal CI;
 PR #27 validated intentional failure and observed merge blocking.
 PR #26 was integrated on 2026-12-08; main push run 48061769828 passed.
-M02 contribution CI is pending. CI is a build-time concern and adds
+M02 was integrated through PR #29; main push run 49191727779 passed. Official closure was completed on 2026-12-15. CI is a build-time concern and adds
 no runtime dependency to V1.
 
 ## 24. Architectural Evolution
