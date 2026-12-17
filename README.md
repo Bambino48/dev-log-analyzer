@@ -26,21 +26,21 @@ performance, security, automated testing and operational reliability.
 
 ## Project Status
 
-**Current status:** V1 — Step 24, log-level implementation, locally verified; integration pending.
+**Current status:** V1 — Step 25, log format handling, locally verified; integration pending.
 
 The Maven foundation, core models, application contracts, startup entry
 point and bounded UTF-8 filesystem adapter are integrated in main.
 
-The current contribution adds explicit severity ordering, comparison
-operations and safe textual severity classification to the domain model.
+Step 24 severity classification was integrated through PR #31.
+The current contribution adds structured plain-text format recognition.
 
-The Windows verification on 2026-12-17 discovered 394 tests:
-385 passed, nine were skipped, and none failed or produced errors.
-All 74 LogLevel tests passed.
+The Windows verification on 2026-12-17 discovered 507 tests:
+498 passed, nine were skipped, and none failed or produced errors.
+All 113 new format tests passed.
 
-Global coverage reached 99.14% for instructions, 99.26% for lines and
-97.87% for branches. LogLevel reached 100% for all three metrics.
-All mandatory quality gates passed.
+Global coverage reached 99.26% for instructions, 99.38% for lines and
+98.38% for branches. The parsing package reached 100% for all three
+metrics. All mandatory quality gates passed.
 
 Contribution CI and integration remain pending. Complete parsing,
 analysis orchestration, report generation and CLI wiring remain future
@@ -93,8 +93,8 @@ The primary objectives of DevLogAnalyzer are to:
 | -------------------------------- | -------------- | ------------------------------------------- |
 | Command-line application         | V1             | Foundation implemented                      |
 | Log file ingestion               | V1             | Adapter integrated and verified             |
-| Log parsing                      | V1             | Planned                                     |
-| Log level classification         | V1             | Domain classification locally verified; parsing planned |
+| Log parsing                      | V1             | Format recognition locally verified; parser planned |
+| Log level classification         | V1             | Domain classification integrated |
 | Filtering and searching          | V1             | Planned                                     |
 | Statistical analysis             | V1             | Planned                                     |
 | Report generation                | V1             | Planned                                     |
@@ -405,7 +405,20 @@ Unknown or invalid tokens produce an empty Optional. Null comparison
 arguments are rejected. Severity numbers are internal ordering values,
 not external logging-protocol identifiers.
 
-Complete format recognition and parser integration remain future work.
+### Structured Plain-Text Format
+
+The initial format is `<DATE> <TIME> <LEVEL> <MESSAGE>`. The
+package-private `PlainTextLogFormat` validates strict local timestamps
+(`uuuu-MM-dd HH:mm:ss`), canonical ASCII severity tokens and non-blank
+messages. One ASCII space separates date and time; one or more separate
+timestamp, severity and message. Separator spaces are consumed and the
+remaining message is preserved. No timezone is inferred.
+
+Recognition rejects malformed lines and unsupported formats without a
+fallback severity. Input is bounded to 16384 UTF-16 code units. Null
+and oversized input are precondition failures. Extracted fields are
+not sanitized output; their diagnostic representation redacts messages.
+Concrete `LogParser` integration remains step 27 work.
 
 ## Security
 
@@ -595,7 +608,10 @@ PR #30 restored the original roadmap and hardened Maven bootstrap.
 Main push run 49946732362 succeeded on attempt 2 after an initial
 HTTP 429 distribution-download failure.
 
-Step 24 contribution CI remains pending.
+PR #31 contribution run 49968938269 passed all 394 tests on Linux
+with 100% instruction, line and branch coverage. Main push run
+49971779494 succeeded on attempt 1. Step 25 contribution CI remains
+pending at this checkpoint.
 Additional test categories remain planned.
 
 ## License

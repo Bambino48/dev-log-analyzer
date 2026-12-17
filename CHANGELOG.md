@@ -47,6 +47,9 @@ verification and continuous integration. No release has been published.
 - Added explicit severity ordering and comparison operations to LogLevel.
 - Added case-insensitive classification of canonical ASCII severity tokens.
 - Added 73 additional automated test cases for the log-level contract.
+- Added structured plain-text format recognition with strict timestamps,
+  canonical severity tokens and preserved message content.
+- Added 113 automated format recognition tests.
 
 ### Changed
 
@@ -61,6 +64,9 @@ verification and continuous integration. No release has been published.
 - Removed the unintended 10,000-byte coverage evidence/report size ceiling.
 
 ### Security
+
+- Bound format recognition to 16384 UTF-16 code units, reject malformed
+  physical lines and redact message content in diagnostic representations.
 
 - Reject null, unsupported, oversized and non-ASCII severity tokens
   without exposing their contents or assigning a fallback severity.
@@ -98,6 +104,7 @@ Local automated testing and CI are operational. M02 was integrated
 through PR #29 and its post-integration verification succeeded.
 The original roadmap was restored through PR #30.
 
-Step 24 log-level implementation is locally verified. Contribution
-publication and CI acceptance remain pending.
+Step 24 was integrated through PR #31; post-integration CI succeeded.
+Step 25 format recognition is locally verified; contribution CI and
+integration remain pending at this checkpoint.
 No production deployment is available.
