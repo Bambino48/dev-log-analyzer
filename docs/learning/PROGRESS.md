@@ -72,26 +72,27 @@ release numbers.
 | Active version | V1 |
 | Last completed phase | C - Java Project Initialization |
 | Active phase | D - Functional development |
-| Active roadmap step | 24 - Log level implementation |
-| Active delivery | L24-03 - Documentation and integration |
-| Completed original roadmap identifiers | 01-23 and 26 |
-| Completed roadmap steps | 24/225 (10.67%) |
-| Completed V1 steps | 24/50 (48%) |
-| Active Git branch | feat/24-log-levels |
-| Latest integrated main commit | 88a90093c4657285270d10f31d65357d97ea8c8b |
+| Active roadmap step | 25 - Log format handling |
+| Active delivery | L25-03 - Documentation and integration |
+| Completed original roadmap identifiers | 01-24 and 26 |
+| Completed roadmap steps | 25/225 (11.11%) |
+| Completed V1 steps | 25/50 (50%) |
+| Active Git branch | feat/25-log-formats |
+| Latest integrated main commit | 7b49688456bc0bfd2bec7a68ebb1e55bf50d3b7b |
 | GitHub plan target | Free only |
 | Published releases | 0 recorded |
-| Application source code | Foundation and M02 integrated; step 24 locally verified |
+| Application source code | Foundation, M02 and step 24 integrated; step 25 locally verified |
 | Maven project | Operational on Windows and native Linux |
-| Application tests | 394 discovered; 385 passed; nine skipped on Windows |
-| CI/CD pipeline | Main verified; step 24 contribution CI pending |
+| Application tests | 507 discovered; 498 passed; nine skipped on Windows |
+| CI/CD pipeline | Main verified; step 25 contribution CI pending |
 | Production deployment | Not available |
 
 The original roadmap was restored through PR #30.
 M02 is complete and corresponds to original roadmap step 26.
 
-Step 24 implementation and local quality verification are complete.
-Publication, contribution CI and authorized integration remain pending.
+Step 24 is integrated and post-integration CI succeeded. Step 25
+implementation and local quality verification are complete. Publication,
+contribution CI and authorized integration remain pending for step 25.
 
 Completion counters include accepted unique original roadmap
 identifiers rather than the highest completed step number.
@@ -1096,21 +1097,20 @@ without duplicating sensitive or unnecessarily large logs.
 
 ## 21. Current Checkpoint
 
-Current activity: V1 / Step 23 / M02-D (IN_PROGRESS).
+Current activity: V1 / Step 25 / 25-G.1 (IN_PROGRESS).
 
-Current branch: `feat/23-bounded-log-ingestion`. Phase C and step 22
-are completed. M02 ingestion is locally verified, not integrated.
-Native Linux: 321 tests passed, zero skips, all six coverage metrics
-100%. Java source parity: 55/55. See the latest record in section 22.
+Current branch: `feat/25-log-formats`. Step 24 and M02 are integrated.
+Step 25 is locally verified: 507 tests discovered, 498 passed, nine
+Windows skips, zero failures or errors. Parsing coverage is 100%.
+See the latest record in section 22.
 
 ### Next Activity
 
-Review the documentation diff, verify the final Windows contribution,
-review the remaining Linux test skip policy and confirm build configuration
-parity as applicable. Obtain authorization for signed commits, publication,
-PR review and merge. Verify the contribution CI and post-merge main run
-before recording step 23 as completed. Do not repeat validated audits
-without a relevant change or missing evidence.
+Review the documentation diff and obtain authorization for the signed
+commit, publication and pull request. Verify Linux contribution CI,
+archive the original signed contribution, perform authorized squash
+integration and verify main CI before completing step 25. Do not repeat
+validated audits without a relevant change or missing evidence.
 
 ### Authorization Boundary
 
@@ -2750,3 +2750,79 @@ After successful contribution CI and authorized integration,
 step 24 may be accepted as completed.
 
 The next functional capability is step 25 - log format handling.
+
+### 2026-12-17 - Step 24 Integration and Step 25 Local Acceptance
+
+#### Step 24 final integration
+
+PR #31 contribution run 49968938269 (attempt 1) passed 394 tests with
+zero failures, errors or skips and 100% instruction, line and branch
+coverage. All mandatory quality checks passed.
+
+- Original signed commit: `84f78fb7a5087ed348561611368b3b157a51b562`.
+- Signed archive: `archive/pr-31-log-level-classification`.
+- Archive tag object: `2288c1f0e3a240455f0ddeb2da4c0ee711593644`.
+- Squash commit: `7b49688456bc0bfd2bec7a68ebb1e55bf50d3b7b`.
+- Integrated tree: `79da2255582c1258918fd176e82370f9001d4733`.
+- Main run 49971779494, attempt 1: success; artifact 17077568892.
+
+The approved tree was preserved, local main synchronized by fast-forward
+and the remote feature branch deleted. The local feature branch and
+signed archive were preserved. Archive tags are not inherently immutable.
+Detailed coverage figures above refer to contribution CI, not a separate
+inspection of post-integration reports. L24-01, L24-02 and L24-03 are
+completed. This record supersedes earlier pending step 24 statements.
+
+#### Step 25 implementation and local acceptance
+
+Branch: `feat/25-log-formats`. Base: `7b49688456bc0bfd2bec7a68ebb1e55bf50d3b7b`.
+
+The initial structured plain-text format is recognized by package-private
+PlainTextLogFormat and its immutable Fields record. Strict timestamps,
+canonical severity classification, ASCII separators, non-blank messages,
+physical line boundaries and the 16384 UTF-16 code-unit limit are tested.
+No timezone inference, fallback format, new dependency or public port
+change was introduced. Fields diagnostics redact message content; output
+protection and concrete parser integration remain separate responsibilities.
+
+Windows Java 21 clean verify succeeded on 2026-12-17 at 04:22:41 UTC.
+
+| Metric | Result |
+| --- | ---: |
+| Test suites | 16 |
+| Tests discovered | 507 |
+| Passed | 498 |
+| Skipped | 9 |
+| Failures / errors | 0 / 0 |
+| New format tests passed | 113 |
+| Checkstyle / PMD / SpotBugs findings | 0 / 0 / 0 |
+
+| Scope | Instructions | Lines | Branches |
+| --- | ---: | ---: | ---: |
+| Project | 1346/1356 (99.26%) | 321/323 (99.38%) | 182/185 (98.38%) |
+| Parsing package | 198/198 | 52/52 | 44/44 |
+| PlainTextLogFormat | 178/178 | 50/50 | 44/44 |
+| Fields | 20/20 | 2/2 | N/A |
+
+DEVLOG-QG-001 passed unchanged. Parsing coverage objective achieved;
+global 100% objective remains unconfirmed for step 25 Linux CI.
+The report at `target/coverage/jacoco/jacoco.xml` was preserved during
+inspection; SHA-256:
+
+`8B8641540ACBBC691AF1128A2A59B9810C2E5570752D30183D2986B6A55B54AD`
+
+The hash alone does not establish source-to-report provenance. Maven
+metadata PKIX and PMD auxiliary-classpath warnings remain non-blocking.
+The duplicated line limit requires continued alignment. Maven bootstrap
+rate-limit resilience remains proposed maintenance work.
+
+| Delivery | Status |
+| --- | --- |
+| L25-01 - Analysis and design | COMPLETED |
+| L25-02 - Implementation and tests | VERIFIED |
+| L25-03 - Documentation and integration | IN_PROGRESS |
+
+Completed original roadmap identifiers: 01-24 and 26.
+Overall completion: 25/225 (11.11%). V1 completion: 25/50 (50%).
+Step 25 remains pending Linux CI and authorized integration. Steps 27
+and 28 retain their remaining parser and malformed-line responsibilities.

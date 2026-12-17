@@ -6,7 +6,7 @@
 | ------------------- | -------------------------------- |
 | Project             | DevLogAnalyzer                   |
 | Development version | V1                               |
-| Document version    | 1.5                              |
+| Document version    | 1.6                              |
 | Roadmap step        | 14                               |
 | Related issue       | #6                               |
 | Status              | Approved                         |
@@ -27,7 +27,8 @@ functional specifications and technical specifications.
 
 It describes the intended V1 organization and explicitly identifies
 implemented components, including the integrated M02 filesystem adapter
-and the locally verified step 24 log-level domain contribution.
+the integrated step 24 log-level domain contribution and the locally
+verified step 25 format recognition component.
 
 ## 3. Architectural Drivers
 
@@ -333,7 +334,9 @@ of the remaining event content.
 
 The step 24 implementation passed all 74 dedicated tests and achieved
 100% instruction, line and branch coverage in the local Windows build
-on 2026-12-17. Contribution CI and integration remain pending.
+on 2026-12-17. PR #31 contribution CI passed all 394 tests with
+100% instruction, line and branch coverage; post-integration main
+run 49971779494 succeeded.
 
 ## 10. Application Layer
 
@@ -566,6 +569,29 @@ It must not:
 - Calculate application statistics.
 - Write directly to terminal output.
 - Terminate the JVM.
+
+#### Step 25 Format Recognition Checkpoint
+
+`PlainTextLogFormat` is a package-private, stateless component in
+`adapter.out.parsing`. It supports the initial structured plain-text
+format only: `<DATE> <TIME> <LEVEL> <MESSAGE>`. It validates fixed-width
+ASCII timestamps using strict calendar resolution and LocalDateTime,
+without timezone inference. It delegates severity classification to
+LogLevel and preserves message content after consuming ASCII separator
+spaces. Blank messages and embedded CR/LF are rejected.
+
+The component returns an Optional of immutable Fields or an empty
+Optional for malformed content. Null and input exceeding 16384 UTF-16
+code units are precondition failures, not recoverable malformed results.
+Fields redact message content in toString; successful recognition does
+not sanitize or redact the underlying message. The duplicated line
+limit must remain aligned with bounded ingestion.
+
+No file I/O, new dependencies, format registry, public port changes or
+LogEntry construction were introduced. ADP-003 PlainTextLogParser and
+physical line-number propagation remain step 27 work. The 113 format
+tests passed locally with 100% instruction, line and branch coverage
+for the parsing package. Linux contribution CI remains pending.
 
 ### 13.4. Reporting Adapter
 
@@ -1160,3 +1186,4 @@ completion or operational security effectiveness.
 | 1.3     | 2026-12-08 | Document validated contribution CI and strict merge protection |
 | 1.4     | 2026-12-12 | Document M02 local implementation and step 22 closure      |
 | 1.5     | 2026-12-17 | Document the locally verified step 24 log-level contract   |
+| 1.6     | 2026-12-17 | Record step 24 integration and step 25 format recognition |
