@@ -6,11 +6,11 @@
 | ------------------- | -------------------------------- |
 | Project             | DevLogAnalyzer                   |
 | Development version | V1                               |
-| Document version    | 1.4                              |
+| Document version    | 1.5                              |
 | Roadmap step        | 14                               |
 | Related issue       | #6                               |
 | Status              | Approved                         |
-| Last updated        | 2026-12-12                       |
+| Last updated        | 2026-12-17                       |
 | Architecture style  | Pragmatic Hexagonal Architecture |
 | Build structure     | Single Maven module              |
 
@@ -26,7 +26,8 @@ The architecture supports the approved software requirements,
 functional specifications and technical specifications.
 
 It describes the intended V1 organization and explicitly identifies
-implemented components at the M02 local verification checkpoint.
+implemented components, including the integrated M02 filesystem adapter
+and the locally verified step 24 log-level domain contribution.
 
 ## 3. Architectural Drivers
 
@@ -290,6 +291,49 @@ The domain must enforce applicable invariants at
 appropriate construction or operation boundaries.
 
 Mutable aggregation state must remain encapsulated.
+
+### 9.3. Log-Level Domain Contract
+
+DOM-001 defines the canonical severity vocabulary and its ordering.
+
+| Level | Internal severity |
+| --- | ---: |
+| TRACE | 10 |
+| DEBUG | 20 |
+| INFO | 30 |
+| WARN | 40 |
+| ERROR | 50 |
+| FATAL | 60 |
+
+Severity values are explicit internal ordering values and must not be
+interpreted as external protocol severity codes.
+
+The domain exposes:
+
+- severity(): return the explicit ordering value.
+- isAtLeast(LogLevel): compare using inclusive ordering.
+- isMoreSevereThan(LogLevel): compare using strict ordering.
+- fromToken(String): resolve a canonical textual severity.
+
+Textual classification accepts only canonical ASCII severity tokens,
+independently of letter case and the default locale.
+
+Null, empty, unknown, non-ASCII, oversized and malformed tokens return
+an empty Optional. Classification does not trim whitespace, recognize
+aliases or assign an implicit fallback severity.
+
+Comparison operations reject null arguments.
+
+The domain does not extract severity tokens from complete physical
+lines, detect log formats, access files, aggregate statistics or render
+output. Format-specific token extraction belongs to parsing adapters.
+
+Successful severity classification does not establish the trustworthiness
+of the remaining event content.
+
+The step 24 implementation passed all 74 dedicated tests and achieved
+100% instruction, line and branch coverage in the local Windows build
+on 2026-12-17. Contribution CI and integration remain pending.
 
 ## 10. Application Layer
 
@@ -1115,3 +1159,4 @@ completion or operational security effectiveness.
 | 1.2     | 2026-12-07 | Local testing and quality gate documentation checkpoint |
 | 1.3     | 2026-12-08 | Document validated contribution CI and strict merge protection |
 | 1.4     | 2026-12-12 | Document M02 local implementation and step 22 closure      |
+| 1.5     | 2026-12-17 | Document the locally verified step 24 log-level contract   |

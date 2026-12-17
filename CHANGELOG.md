@@ -44,6 +44,10 @@ verification and continuous integration. No release has been published.
   filesystem failures and native Linux security scenarios. The local
   Linux suite passed all 321 tests with no skips.
 
+- Added explicit severity ordering and comparison operations to LogLevel.
+- Added case-insensitive classification of canonical ASCII severity tokens.
+- Added 73 additional automated test cases for the log-level contract.
+
 ### Changed
 
 - Updated the README to reflect the adopted project license.
@@ -57,6 +61,9 @@ verification and continuous integration. No release has been published.
 - Removed the unintended 10,000-byte coverage evidence/report size ceiling.
 
 ### Security
+
+- Reject null, unsupported, oversized and non-ASCII severity tokens
+  without exposing their contents or assigning a fallback severity.
 
 - Added read-only regular-file validation, detectable symbolic-link and
   special-object rejection, strict UTF-8 decoding and bounded physical lines.
@@ -87,6 +94,10 @@ verification and continuous integration. No release has been published.
 
 No software release has been published yet.
 
-Local automated testing and CI are operational. PR #26 was merged and
-main push run 48061769828 succeeded. M02 is locally verified and awaits
-contribution review and CI. No production deployment is available.
+Local automated testing and CI are operational. M02 was integrated
+through PR #29 and its post-integration verification succeeded.
+The original roadmap was restored through PR #30.
+
+Step 24 log-level implementation is locally verified. Contribution
+publication and CI acceptance remain pending.
+No production deployment is available.

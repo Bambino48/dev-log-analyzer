@@ -71,26 +71,33 @@ release numbers.
 | --- | --- |
 | Active version | V1 |
 | Last completed phase | C - Java Project Initialization |
-| Active roadmap step | 23 - Bounded log ingestion |
-| Active delivery | M02-D - Documentation and integration |
-| Last completed roadmap step | 22 |
-| Completed roadmap steps | 22/225 (9.78%) |
-| Completed V1 steps | 22/50 (44%) |
-| Active Git branch | feat/23-bounded-log-ingestion |
-| Latest integrated main commit | da191cb0acfdf54cb5ee9b52cc7b040e88a79947 |
+| Active phase | D - Functional development |
+| Active roadmap step | 24 - Log level implementation |
+| Active delivery | L24-03 - Documentation and integration |
+| Completed original roadmap identifiers | 01-23 and 26 |
+| Completed roadmap steps | 24/225 (10.67%) |
+| Completed V1 steps | 24/50 (48%) |
+| Active Git branch | feat/24-log-levels |
+| Latest integrated main commit | 88a90093c4657285270d10f31d65357d97ea8c8b |
 | GitHub plan target | Free only |
 | Published releases | 0 recorded |
-| Application source code | Foundation integrated; M02 adapter locally verified |
+| Application source code | Foundation and M02 integrated; step 24 locally verified |
 | Maven project | Operational on Windows and native Linux |
-| Application tests | 321 passed on native Linux; final Windows build pending |
-| CI/CD pipeline | Step 22 integrated; main push verified; M02 CI pending |
+| Application tests | 394 discovered; 385 passed; nine skipped on Windows |
+| CI/CD pipeline | Main verified; step 24 contribution CI pending |
 | Production deployment | Not available |
 
-Step 21 was integrated through PR #25; issue #13 closed. Step 22 was
-integrated through PR #26; issue #14 closed. Phase C is complete. The
-maintainer approved the transition to M02. M02-A, M02-B and M02-C are
-locally verified; M02-D remains in progress. Historical integration
-records for intermediate steps have not been independently reconstructed.
+The original roadmap was restored through PR #30.
+M02 is complete and corresponds to original roadmap step 26.
+
+Step 24 implementation and local quality verification are complete.
+Publication, contribution CI and authorized integration remain pending.
+
+Completion counters include accepted unique original roadmap
+identifiers rather than the highest completed step number.
+
+Historical integration records for intermediate steps have not
+been independently reconstructed.
 
 ## 5. Development Status Model
 
@@ -2610,3 +2617,136 @@ successful test and coverage results.
 
 The next development activity must reuse the existing
 LogLevel model and avoid duplicate implementations.
+
+### 2026-12-17 - Step 24 Log-Level Implementation Checkpoint
+
+#### Roadmap reconciliation integration
+
+PR #30 was squash merged as:
+
+`88a90093c4657285270d10f31d65357d97ea8c8b`
+
+The integrated tree matched the approved contribution tree.
+GitHub reported a verified integration signature.
+
+The original signed contribution was preserved through the
+signed annotated archive tag:
+
+`archive/pr-30-roadmap-reconciliation`
+
+Local main was synchronized through fast-forward.
+
+Main push workflow run 49946732362 initially failed during
+Maven distribution retrieval because of HTTP 429 responses.
+
+Attempt 2 succeeded without source changes, quality-gate changes
+or repository protection changes.
+
+The operational incident is resolved. Durable rate-limit
+resilience remains a proposed maintenance improvement.
+
+#### Functional implementation
+
+Delivery: L24-02.
+Branch: feat/24-log-levels.
+
+The existing six-level LogLevel vocabulary was preserved.
+
+Implemented capabilities:
+
+- Explicit severity ordering from TRACE (10) to FATAL (60).
+- Inclusive and strict severity comparison.
+- Case-insensitive canonical ASCII token classification.
+- Empty Optional for unsupported or invalid textual tokens.
+- Rejection of null comparison arguments.
+- Bounded token-length validation.
+
+No new dependencies, framework coupling, parser implementation
+or application-port changes were introduced.
+
+The LogEntry and AnalysisResult contracts remain unchanged.
+
+#### Local quality acceptance
+
+Verification date: 2026-12-17.
+Environment: Windows, Java 21, Maven Wrapper.
+
+Command:
+
+`.\mvnw.cmd --batch-mode --no-transfer-progress --strict-checksums clean verify`
+
+Results:
+
+| Metric | Result |
+| --- | ---: |
+| Test suites | 15 |
+| Tests discovered | 394 |
+| Tests passed | 385 |
+| Tests skipped | 9 |
+| Failures | 0 |
+| Errors | 0 |
+| LogLevel tests passed | 74 |
+| Checkstyle violations | 0 |
+| PMD violations | 0 |
+| PMD errors | 0 |
+| SpotBugs findings | 0 |
+| SpotBugs errors | 0 |
+
+Two intentional null-argument tests initially triggered
+SpotBugs NP_NULL_PARAM_DEREF_ALL_TARGETS_DANGEROUS.
+
+The tests were remediated using JUnit parameterized null sources.
+The production source remained unchanged during remediation.
+No quality exclusions or threshold changes were introduced.
+
+The complete local build succeeded.
+
+#### Coverage acceptance
+
+| Scope | Metric | Covered | Missed | Coverage |
+| --- | --- | ---: | ---: | ---: |
+| Project | Instructions | 1148 | 10 | 99.14% |
+| Project | Lines | 269 | 2 | 99.26% |
+| Project | Branches | 138 | 3 | 97.87% |
+| LogLevel | Instructions | 159 | 0 | 100% |
+| LogLevel | Lines | 32 | 0 | 100% |
+| LogLevel | Branches | 29 | 0 | 100% |
+
+DEVLOG-QG-001: PASSED.
+
+The global 100% coverage objective was not reached on Windows.
+The LogLevel coverage objective was reached for all three metrics.
+
+JaCoCo XML report SHA-256:
+
+`BCA700F4B00E1D8A4D085BED055E3D518AF1C7DB5DBA150AFE5E2ED4F0CF48DA`
+
+The report remained unchanged during inspection. This hash
+does not independently establish report provenance.
+
+#### Remaining limitations
+
+- Nine filesystem-related tests were skipped on Windows.
+- Contribution CI must verify the Linux environment.
+- Maven metadata PKIX and PMD auxiliary-classpath warnings remain.
+- Complete log-format recognition and parsing remain future work.
+- Coverage results do not constitute exhaustive security certification.
+
+#### Delivery status
+
+| Delivery | Status |
+| --- | --- |
+| L24-01 - Functional discovery | COMPLETED |
+| L24-02 - Implementation and local verification | VERIFIED |
+| L24-03 - Documentation and integration | IN_PROGRESS |
+
+Step 24 is locally verified but not yet integrated.
+
+Completed original roadmap identifiers: 01-23 and 26.
+Overall completion: 24/225 (10.67%).
+V1 completion: 24/50 (48%).
+
+After successful contribution CI and authorized integration,
+step 24 may be accepted as completed.
+
+The next functional capability is step 25 - log format handling.

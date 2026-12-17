@@ -26,22 +26,25 @@ performance, security, automated testing and operational reliability.
 
 ## Project Status
 
-**Current status:** V1 — Step 23, bounded log ingestion (M02), locally verified; integration pending.
+**Current status:** V1 — Step 24, log-level implementation, locally verified; integration pending.
 
-The Maven foundation, core models, application contracts and startup entry
-point are integrated in main. The working contribution implements a
-read-only filesystem adapter with progressive, bounded UTF-8 reading.
-Parsing, analysis orchestration, report generation and complete CLI wiring
-remain future work. No public release or production deployment exists.
+The Maven foundation, core models, application contracts, startup entry
+point and bounded UTF-8 filesystem adapter are integrated in main.
 
-The local Windows build on 2026-12-09 passed 312 of 317 tests, with five
-symbolic-link tests skipped. A separate resource campaign passed all six
-resource tests under a 256 MiB maximum JVM heap. The subsequent native
-Linux (Ubuntu 24.04.5 LTS, WSL 2, ext4) build on 2026-12-10 passed all
-321 tests with no failures, errors or skips. All six JaCoCo metrics were
-100% on Linux. The 55 Java source files matched the Windows workspace.
-The four Linux-specific tests were added after the Windows build;
-verification of the final Windows contribution and GitHub CI is pending.
+The current contribution adds explicit severity ordering, comparison
+operations and safe textual severity classification to the domain model.
+
+The Windows verification on 2026-12-17 discovered 394 tests:
+385 passed, nine were skipped, and none failed or produced errors.
+All 74 LogLevel tests passed.
+
+Global coverage reached 99.14% for instructions, 99.26% for lines and
+97.87% for branches. LogLevel reached 100% for all three metrics.
+All mandatory quality gates passed.
+
+Contribution CI and integration remain pending. Complete parsing,
+analysis orchestration, report generation and CLI wiring remain future
+work. No public release or production deployment exists.
 
 Step 22 was completed on 2026-12-08: PR #26 merged and main push run
 48061769828 succeeded. These results do not certify application security,
@@ -89,9 +92,9 @@ The primary objectives of DevLogAnalyzer are to:
 | Capability                       | Target version | Status                                      |
 | -------------------------------- | -------------- | ------------------------------------------- |
 | Command-line application         | V1             | Foundation implemented                      |
-| Log file ingestion               | V1             | Adapter implemented; locally verified      |
+| Log file ingestion               | V1             | Adapter integrated and verified             |
 | Log parsing                      | V1             | Planned                                     |
-| Log level classification         | V1             | Severity model implemented; parsing planned |
+| Log level classification         | V1             | Domain classification locally verified; parsing planned |
 | Filtering and searching          | V1             | Planned                                     |
 | Statistical analysis             | V1             | Planned                                     |
 | Report generation                | V1             | Planned                                     |
@@ -382,6 +385,28 @@ and known limitations.
 The current test suite is locally validated; no performance benchmark
 or complete application workflow is claimed.
 
+### Log-Level Domain Contract
+
+The domain supports six canonical severity levels:
+
+| Level | Severity |
+| --- | ---: |
+| TRACE | 10 |
+| DEBUG | 20 |
+| INFO | 30 |
+| WARN | 40 |
+| ERROR | 50 |
+| FATAL | 60 |
+
+LogLevel exposes explicit ordering, inclusive and strict comparisons,
+and case-insensitive recognition of canonical ASCII tokens.
+
+Unknown or invalid tokens produce an empty Optional. Null comparison
+arguments are rejected. Severity numbers are internal ordering values,
+not external logging-protocol identifiers.
+
+Complete format recognition and parser integration remain future work.
+
 ## Security
 
 DevLogAnalyzer adopts a security-by-design approach.
@@ -563,7 +588,14 @@ JaCoCo metrics. Negative runs demonstrated test failure and an observed
 merge block without the draft restriction. The active main ruleset
 requires the check from GitHub Actions, strict freshness and no bypass
 actors. PR #26 was integrated on 2026-12-08; main push run 48061769828
-succeeded. M02 contribution CI remains pending.
+succeeded. M02 was integrated through PR #29 and main push run
+49191727779 succeeded.
+
+PR #30 restored the original roadmap and hardened Maven bootstrap.
+Main push run 49946732362 succeeded on attempt 2 after an initial
+HTTP 429 distribution-download failure.
+
+Step 24 contribution CI remains pending.
 Additional test categories remain planned.
 
 ## License
