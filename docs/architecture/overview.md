@@ -6,7 +6,7 @@
 | ------------------- | -------------------------------- |
 | Project             | DevLogAnalyzer                   |
 | Development version | V1                               |
-| Document version    | 1.6                              |
+| Document version    | 1.7                              |
 | Roadmap step        | 14                               |
 | Related issue       | #6                               |
 | Status              | Approved                         |
@@ -26,9 +26,9 @@ The architecture supports the approved software requirements,
 functional specifications and technical specifications.
 
 It describes the intended V1 organization and explicitly identifies
-implemented components, including the integrated M02 filesystem adapter
-the integrated step 24 log-level domain contribution and the locally
-verified step 25 format recognition component.
+implemented components, including the integrated M02 filesystem adapter,
+step 24 log-level classification, step 25 format recognition and the
+locally verified step 27 concrete parser.
 
 ## 3. Architectural Drivers
 
@@ -587,11 +587,49 @@ Fields redact message content in toString; successful recognition does
 not sanitize or redact the underlying message. The duplicated line
 limit must remain aligned with bounded ingestion.
 
-No file I/O, new dependencies, format registry, public port changes or
-LogEntry construction were introduced. ADP-003 PlainTextLogParser and
-physical line-number propagation remain step 27 work. The 113 format
-tests passed locally with 100% instruction, line and branch coverage
-for the parsing package. Linux contribution CI remains pending.
+Step 25 introduced no file I/O, dependencies, format registry or public
+port changes. PR #32 contribution CI passed all 507 tests with 100%
+instruction, line and branch coverage; main run 49993164589 succeeded.
+
+#### Step 27 Concrete Parser Checkpoint
+
+ADP-003 `PlainTextLogParser` is a public final, stateless implementation
+of POUT-002 `LogParser`. It delegates recognition to PlainTextLogFormat
+and preserves the physical line number in either parse outcome.
+
+```mermaid
+flowchart TD
+    Raw[RawLogLine] --> Parser[PlainTextLogParser]
+    Parser --> Format[PlainTextLogFormat]
+    Format -->|Recognized fields| Entry[LogEntry]
+    Entry --> Valid[ParseResult.Valid]
+    Format -->|Malformed content| Malformed[ParseResult.Malformed]
+    Format -->|Oversized input| Failure[Propagated exception]
+```
+
+Null input raises NullPointerException; oversized content raises
+IllegalArgumentException. Neither is converted into a malformed result.
+The adapter does not catch arbitrary failures, access files, log raw
+content, sanitize messages or calculate statistics. Output protection
+remains mandatory before display or export. Composition-root wiring
+and end-to-end orchestration remain pending.
+
+| Requirement | Adapter-level status |
+| --- | --- |
+| PAR-001 | Independent physical lines verified |
+| PAR-002 | Strict timestamp validation verified |
+| PAR-003 | Supported severity vocabulary verified |
+| PAR-004 | Case-insensitive severity recognition verified |
+| PAR-005 | Non-blank message validation verified |
+| PAR-006 | Blank lines rejected |
+| PAR-007 | Nonconforming continuation lines rejected |
+| PAR-008 | Physical line number preserved |
+| PAR-009 | Statistical exclusion pending orchestration |
+| PAR-010 | Oversized input failure propagated; upstream decoding and end-to-end integration remain separate |
+
+All 52 parser tests and 113 format tests passed locally. The parsing
+package achieved 100% instruction, line and branch coverage. Step 27
+Linux contribution CI and integration remain pending.
 
 ### 13.4. Reporting Adapter
 
@@ -1187,3 +1225,4 @@ completion or operational security effectiveness.
 | 1.4     | 2026-12-12 | Document M02 local implementation and step 22 closure      |
 | 1.5     | 2026-12-17 | Document the locally verified step 24 log-level contract   |
 | 1.6     | 2026-12-17 | Record step 24 integration and step 25 format recognition |
+| 1.7     | 2026-12-17 | Record step 25 integration and step 27 concrete parser |

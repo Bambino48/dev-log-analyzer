@@ -50,6 +50,9 @@ verification and continuous integration. No release has been published.
 - Added structured plain-text format recognition with strict timestamps,
   canonical severity tokens and preserved message content.
 - Added 113 automated format recognition tests.
+- Implemented PlainTextLogParser (ADP-003) using the existing LogParser port
+  and explicit valid or malformed outcomes with physical line numbers.
+- Added 52 automated parser contract and regression tests.
 
 ### Changed
 
@@ -64,6 +67,9 @@ verification and continuous integration. No release has been published.
 - Removed the unintended 10,000-byte coverage evidence/report size ceiling.
 
 ### Security
+
+- Preserve fatal parser precondition failures and avoid raw message logging;
+  successful parsing does not replace downstream output protection.
 
 - Bound format recognition to 16384 UTF-16 code units, reject malformed
   physical lines and redact message content in diagnostic representations.
@@ -105,6 +111,7 @@ through PR #29 and its post-integration verification succeeded.
 The original roadmap was restored through PR #30.
 
 Step 24 was integrated through PR #31; post-integration CI succeeded.
-Step 25 format recognition is locally verified; contribution CI and
-integration remain pending at this checkpoint.
+Step 25 format recognition was integrated through PR #32; post-integration
+CI succeeded. Step 27 parsing is locally verified; contribution CI and
+integration remain pending.
 No production deployment is available.

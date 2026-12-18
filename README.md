@@ -26,24 +26,21 @@ performance, security, automated testing and operational reliability.
 
 ## Project Status
 
-**Current status:** V1 — Step 25, log format handling, locally verified; integration pending.
+**Current status:** V1 — Step 27, parsing engine, locally verified; integration pending.
 
 The Maven foundation, core models, application contracts, startup entry
 point and bounded UTF-8 filesystem adapter are integrated in main.
+Steps 24 and 25 were integrated through PRs #31 and #32 respectively.
+The current contribution implements the concrete plain-text parser.
 
-Step 24 severity classification was integrated through PR #31.
-The current contribution adds structured plain-text format recognition.
+Windows verification on 2026-12-17 discovered 559 tests: 550 passed,
+nine were skipped, and none failed or produced errors. All 52 parser
+and 113 format tests passed. Global instruction, line and branch coverage
+reached 99.28%, 99.40% and 98.40% respectively. The parsing package
+achieved 100% on all three metrics. All mandatory quality gates passed.
 
-The Windows verification on 2026-12-17 discovered 507 tests:
-498 passed, nine were skipped, and none failed or produced errors.
-All 113 new format tests passed.
-
-Global coverage reached 99.26% for instructions, 99.38% for lines and
-98.38% for branches. The parsing package reached 100% for all three
-metrics. All mandatory quality gates passed.
-
-Contribution CI and integration remain pending. Complete parsing,
-analysis orchestration, report generation and CLI wiring remain future
+Contribution CI and integration remain pending. Analysis orchestration,
+malformed-line accounting, report generation and CLI wiring remain future
 work. No public release or production deployment exists.
 
 Step 22 was completed on 2026-12-08: PR #26 merged and main push run
@@ -93,7 +90,7 @@ The primary objectives of DevLogAnalyzer are to:
 | -------------------------------- | -------------- | ------------------------------------------- |
 | Command-line application         | V1             | Foundation implemented                      |
 | Log file ingestion               | V1             | Adapter integrated and verified             |
-| Log parsing                      | V1             | Format recognition locally verified; parser planned |
+| Log parsing                      | V1             | Format integrated; concrete parser locally verified |
 | Log level classification         | V1             | Domain classification integrated |
 | Filtering and searching          | V1             | Planned                                     |
 | Statistical analysis             | V1             | Planned                                     |
@@ -418,7 +415,12 @@ Recognition rejects malformed lines and unsupported formats without a
 fallback severity. Input is bounded to 16384 UTF-16 code units. Null
 and oversized input are precondition failures. Extracted fields are
 not sanitized output; their diagnostic representation redacts messages.
-Concrete `LogParser` integration remains step 27 work.
+`PlainTextLogParser` implements `LogParser`, returning `ParseResult.Valid`
+with a `LogEntry` or `ParseResult.Malformed` with the original physical
+line number. Null input and oversized content propagate precondition
+failures. The adapter is stateless and performs no file I/O or logging.
+Messages remain untrusted; output protection and application wiring
+remain separate responsibilities.
 
 ## Security
 
@@ -610,8 +612,10 @@ HTTP 429 distribution-download failure.
 
 PR #31 contribution run 49968938269 passed all 394 tests on Linux
 with 100% instruction, line and branch coverage. Main push run
-49971779494 succeeded on attempt 1. Step 25 contribution CI remains
-pending at this checkpoint.
+49971779494 succeeded on attempt 1. PR #32 contribution run 49990207405
+passed all 507 tests with 100% instruction, line and branch coverage.
+Main push run 49993164589 succeeded on attempt 1. Step 27 contribution
+CI remains pending.
 Additional test categories remain planned.
 
 ## License
