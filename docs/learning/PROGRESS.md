@@ -72,27 +72,27 @@ release numbers.
 | Active version | V1 |
 | Last completed phase | C - Java Project Initialization |
 | Active phase | D - Functional development |
-| Active roadmap step | 27 - Parsing engine |
-| Active delivery | L27-03 - Documentation and integration |
-| Completed original roadmap identifiers | 01-26 |
-| Completed roadmap steps | 26/225 (11.56%) |
-| Completed V1 steps | 26/50 (52%) |
-| Active Git branch | feat/27-log-parser |
-| Latest integrated main commit | a0e1434b80efb5326fc6c488e7575b04e7f0ee05 |
+| Active roadmap step | 28 - Error handling and malformed lines |
+| Active delivery | L28-03 - Documentation and integration |
+| Completed original roadmap identifiers | 01-27 |
+| Completed roadmap steps | 27/225 (12%) |
+| Completed V1 steps | 27/50 (54%) |
+| Active Git branch | feat/28-log-error-handling |
+| Latest integrated main commit | e91519dc9a675bb044199993a88f2ad2a4cb6369 |
 | GitHub plan target | Free only |
 | Published releases | 0 recorded |
-| Application source code | Foundation, M02 and steps 24-25 integrated; step 27 locally verified |
+| Application source code | Foundation, M02 and steps 24-27 integrated; step 28 locally verified |
 | Maven project | Operational on Windows and native Linux |
-| Application tests | 559 discovered; 550 passed; nine skipped on Windows |
-| CI/CD pipeline | Main verified; step 27 contribution CI pending |
+| Application tests | 598 discovered; 589 passed; nine skipped on Windows |
+| CI/CD pipeline | Main verified; step 28 contribution CI pending |
 | Production deployment | Not available |
 
 The original roadmap was restored through PR #30.
 M02 is complete and corresponds to original roadmap step 26.
 
-Steps 24 and 25 are integrated and post-integration CI succeeded. Step 27
-implementation and local quality verification are complete. Publication,
-contribution CI and authorized integration remain pending for step 27.
+Steps 24, 25 and 27 are integrated and post-integration CI succeeded.
+Step 28 implementation and local quality verification are complete.
+Publication, contribution CI and authorized integration remain pending.
 
 Completion counters include accepted unique original roadmap
 identifiers rather than the highest completed step number.
@@ -1097,20 +1097,19 @@ without duplicating sensitive or unnecessarily large logs.
 
 ## 21. Current Checkpoint
 
-Current activity: V1 / Step 27 / 27-E.1 (IN_PROGRESS).
+Current activity: V1 / Step 28 / 28-E.1 (IN_PROGRESS).
 
-Current branch: `feat/27-log-parser`. Steps 24, 25 and M02 are integrated.
-Step 27 is locally verified: 559 tests discovered, 550 passed, nine
-Windows skips, zero failures or errors. Parsing coverage is 100%.
-See the latest record in section 22.
+Current branch: `feat/28-log-error-handling`. Step 27 is integrated.
+Step 28 is locally verified: 598 tests discovered, 589 passed, nine
+Windows skips, zero failures or errors. Both new components achieve
+100% coverage on applicable metrics. See section 22.
 
 ### Next Activity
 
 Review the documentation diff and obtain authorization for the signed
 commit, publication and pull request. Verify Linux contribution CI,
 archive the original signed contribution, perform authorized squash
-integration and verify main CI before completing step 27. Do not repeat
-validated audits without a relevant change or missing evidence.
+integration and verify main CI before completing step 28.
 
 ### Authorization Boundary
 
@@ -2906,3 +2905,74 @@ Completed original roadmap identifiers: 01-26.
 Overall completion: 26/225 (11.56%). V1 completion: 26/50 (52%).
 Step 27 is not counted as completed until authorized integration and
 post-integration CI acceptance.
+
+### 2026-12-20 - Step 27 Integration and Step 28 Local Acceptance
+
+#### Step 27 final integration
+
+PR #33 contribution run 50185396442 (attempt 1) passed all 559 tests,
+with zero failures, errors or skips and 100% instruction, line and branch
+coverage. All mandatory quality checks passed.
+
+- Original signed commit: `ccb01f1ba78716b9e673cc4014ff4b6da4986efa`.
+- Signed archive: `archive/pr-33-plain-text-log-parser`.
+- Archive tag object: `6c6a843a6c53c4087dfda75f7bc7c27a5b6c0826`.
+- Squash commit: `e91519dc9a675bb044199993a88f2ad2a4cb6369`.
+- Integrated tree: `c06d6b76ba9687a0b917cecf9d925f99a4c2538b`.
+- Main run 50306974578, attempt 1: success; artifact 17230369447.
+
+The approved tree, local feature branch and signed archive were preserved.
+Local main synchronized by fast-forward. The remote feature branch was
+deleted. Detailed metrics refer to contribution CI, not an independent
+review of post-integration reports. Step 27 deliveries are completed.
+This record supersedes earlier pending step 27 statements.
+
+#### Step 28 implementation and local acceptance
+
+Branch: `feat/28-log-error-handling`. Base: `e91519dc9a675bb044199993a88f2ad2a4cb6369`.
+
+AnalyzeLogsService implements incremental aggregate analysis through the
+existing ports. Malformed lines remain recoverable and excluded from
+valid severity counts. Fatal I/O failures, including decoding, resource
+limits and closure failures, prevent a successful result. The reader is
+closed deterministically. Contract violations propagate; no raw message
+output or CLI wiring is introduced. LogAnalysisException preserves the
+internal cause with a fixed primary diagnostic.
+
+Windows Java 21 clean verify succeeded on 2026-12-19 at 21:57:20 UTC.
+Detailed acceptance 28-D.5 succeeded on 2026-12-20.
+
+| Metric | Result |
+| --- | ---: |
+| Test suites | 19 |
+| Tests discovered | 598 |
+| Passed | 589 |
+| Skipped | 9 |
+| Failures / errors | 0 / 0 |
+| New tests passed | 39 |
+| Checkstyle / PMD / SpotBugs findings | 0 / 0 / 0 |
+
+| Scope | Instructions | Lines | Branches |
+| --- | ---: | ---: | ---: |
+| Project | 1528/1538 (99.35%) | 365/367 (99.45%) | 192/195 (98.46%) |
+| LogAnalysisException | 8/8 | 3/3 | N/A |
+| AnalyzeLogsService | 133/133 | 32/32 | 8/8 |
+
+DEVLOG-QG-001 passed unchanged. PMD AssignmentInOperand and SpotBugs
+RV_EXCEPTION_NOT_THROWN and NP_OPTIONAL_RETURN_NULL findings in tests
+were remediated without weakening gates. All new tests passed.
+Acceptance JSON SHA-256:
+
+`FD696BC360B94610F06EE62C9E9B02659A14837B203E0D085CFF0BB2CD2C7D0E`
+
+Source and report hashes were preserved during acceptance; build-time
+cryptographic binding is not established. Linux CI remains pending for
+nine Windows skips. Maven metadata PKIX and PMD auxiliary-classpath
+warnings remain unresolved and non-blocking in the accepted build.
+Output protection, CLI failure mapping and multiline handling remain
+future work.
+
+Completed original roadmap identifiers: 01-27.
+Overall completion: 27/225 (12%). V1 completion: 27/50 (54%).
+Step 28 is locally verified; documentation, contribution CI and authorized
+integration remain in progress. Step 29 follows successful closure.

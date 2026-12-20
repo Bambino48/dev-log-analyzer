@@ -53,6 +53,9 @@ verification and continuous integration. No release has been published.
 - Implemented PlainTextLogParser (ADP-003) using the existing LogParser port
   and explicit valid or malformed outcomes with physical line numbers.
 - Added 52 automated parser contract and regression tests.
+- Implemented AnalyzeLogsService with incremental valid, malformed and
+  severity accounting, and LogAnalysisException for fatal I/O failures.
+- Added 39 automated application and adapter-interaction tests.
 
 ### Changed
 
@@ -67,6 +70,10 @@ verification and continuous integration. No release has been published.
 - Removed the unintended 10,000-byte coverage evidence/report size ceiling.
 
 ### Security
+
+- Reject partial analysis results after fatal failures, close owned readers
+  deterministically and keep raw input out of aggregate results and primary
+  I/O failure messages. Internal exception causes must not be rendered.
 
 - Preserve fatal parser precondition failures and avoid raw message logging;
   successful parsing does not replace downstream output protection.
@@ -112,6 +119,7 @@ The original roadmap was restored through PR #30.
 
 Step 24 was integrated through PR #31; post-integration CI succeeded.
 Step 25 format recognition was integrated through PR #32; post-integration
-CI succeeded. Step 27 parsing is locally verified; contribution CI and
-integration remain pending.
+CI succeeded. Step 27 parsing was integrated through PR #33; main CI
+succeeded. Step 28 error handling is locally verified; contribution CI
+and integration remain pending.
 No production deployment is available.
