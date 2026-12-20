@@ -6,11 +6,11 @@
 | ------------------- | -------------------------------- |
 | Project             | DevLogAnalyzer                   |
 | Development version | V1                               |
-| Document version    | 1.7                              |
+| Document version    | 1.8                              |
 | Roadmap step        | 14                               |
 | Related issue       | #6                               |
 | Status              | Approved                         |
-| Last updated        | 2026-12-17                       |
+| Last updated        | 2026-12-20                       |
 | Architecture style  | Pragmatic Hexagonal Architecture |
 | Build structure     | Single Maven module              |
 
@@ -28,7 +28,7 @@ functional specifications and technical specifications.
 It describes the intended V1 organization and explicitly identifies
 implemented components, including the integrated M02 filesystem adapter,
 step 24 log-level classification, step 25 format recognition and the
-locally verified step 27 concrete parser.
+integrated step 27 concrete parser and locally verified step 28 analysis service.
 
 ## 3. Architectural Drivers
 
@@ -379,6 +379,31 @@ The application layer is responsible for:
 
 The application layer must not terminate the JVM.
 
+### 10.3. Step 28 Analysis Service Checkpoint
+
+`AnalyzeLogsService` implements PIN-001 using injected LogSource and
+LogParser ports, without concrete adapter dependencies. The service owns
+the opened LogLineReader and closes it using try-with-resources. Each
+physical line is processed once; sequential line numbers and parser
+outcome identity are checked. Valid entries contribute to severity counts;
+malformed outcomes contribute only to the malformed count. Counters use
+checked arithmetic and AnalysisResult enforces aggregate invariants.
+
+```mermaid
+flowchart TD
+    Service[AnalyzeLogsService] --> Reader[LogLineReader]
+    Reader --> Parser[LogParser]
+    Parser -->|Valid| Valid[Valid and severity counts]
+    Parser -->|Malformed| Invalid[Malformed count]
+    Valid --> Result[AnalysisResult after successful closure]
+    Invalid --> Result
+    Reader -->|Fatal I/O failure| Failure[LogAnalysisException]
+```
+
+No partial result is returned after a fatal read or closure failure.
+The aggregate-only operation emits no log messages; sanitization,
+redaction, event sinks and CLI composition remain separate work.
+
 ## 11. Application Ports
 
 Ports define contracts between application operations
@@ -612,7 +637,7 @@ IllegalArgumentException. Neither is converted into a malformed result.
 The adapter does not catch arbitrary failures, access files, log raw
 content, sanitize messages or calculate statistics. Output protection
 remains mandatory before display or export. Composition-root wiring
-and end-to-end orchestration remain pending.
+remains pending; aggregate orchestration is locally verified in step 28.
 
 | Requirement | Adapter-level status |
 | --- | --- |
@@ -624,12 +649,13 @@ and end-to-end orchestration remain pending.
 | PAR-006 | Blank lines rejected |
 | PAR-007 | Nonconforming continuation lines rejected |
 | PAR-008 | Physical line number preserved |
-| PAR-009 | Statistical exclusion pending orchestration |
-| PAR-010 | Oversized input failure propagated; upstream decoding and end-to-end integration remain separate |
+| PAR-009 | Statistical exclusion locally verified in step 28 |
+| PAR-010 | Oversized input failure propagated; fatal decoding and resource failures locally verified through step 28 service |
 
 All 52 parser tests and 113 format tests passed locally. The parsing
-package achieved 100% instruction, line and branch coverage. Step 27
-Linux contribution CI and integration remain pending.
+package achieved 100% instruction, line and branch coverage. PR #33
+passed all 559 tests on Linux with 100% global coverage on these metrics;
+main run 50306974578 succeeded.
 
 ### 13.4. Reporting Adapter
 
@@ -983,7 +1009,13 @@ Unexpected exception details must not be exposed
 indiscriminately to the user.
 
 Malformed log entries are recoverable parse outcomes,
-not necessarily application exceptions.
+not application exceptions in the implemented analysis service.
+
+Step 28 translates opening, reading and closure IOException failures into
+LogAnalysisException with a fixed primary diagnostic. The original cause
+and suppressed exceptions remain internal and may contain sensitive data.
+Unexpected runtime and contract failures propagate; no partial aggregate
+is returned. CLI exit-code mapping is not implemented by this service.
 
 ## 21. Resource Management Architecture
 
@@ -1226,3 +1258,4 @@ completion or operational security effectiveness.
 | 1.5     | 2026-12-17 | Document the locally verified step 24 log-level contract   |
 | 1.6     | 2026-12-17 | Record step 24 integration and step 25 format recognition |
 | 1.7     | 2026-12-17 | Record step 25 integration and step 27 concrete parser |
+| 1.8     | 2026-12-20 | Record step 27 integration and step 28 analysis service |

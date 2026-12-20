@@ -26,22 +26,22 @@ performance, security, automated testing and operational reliability.
 
 ## Project Status
 
-**Current status:** V1 — Step 27, parsing engine, locally verified; integration pending.
+**Current status:** V1 — Step 28, error handling, locally verified; integration pending.
 
-The Maven foundation, core models, application contracts, startup entry
-point and bounded UTF-8 filesystem adapter are integrated in main.
-Steps 24 and 25 were integrated through PRs #31 and #32 respectively.
-The current contribution implements the concrete plain-text parser.
+The Maven foundation, core models, application contracts, bounded UTF-8
+filesystem adapter and steps 24, 25 and 27 are integrated in main.
+The current contribution implements aggregate analysis orchestration and
+recoverable malformed-line accounting.
 
-Windows verification on 2026-12-17 discovered 559 tests: 550 passed,
-nine were skipped, and none failed or produced errors. All 52 parser
-and 113 format tests passed. Global instruction, line and branch coverage
-reached 99.28%, 99.40% and 98.40% respectively. The parsing package
-achieved 100% on all three metrics. All mandatory quality gates passed.
+Windows verification on 2026-12-19 discovered 598 tests: 589 passed,
+nine were skipped, and none failed or produced errors. All 39 new tests
+passed. Global instruction, line and branch coverage reached 99.35%,
+99.45% and 98.46% respectively. Both new components achieved 100% on
+applicable metrics. All mandatory quality gates passed.
 
-Contribution CI and integration remain pending. Analysis orchestration,
-malformed-line accounting, report generation and CLI wiring remain future
-work. No public release or production deployment exists.
+Contribution CI and integration remain pending. Report generation,
+output protection, multiline handling and CLI wiring remain future work.
+No public release or production deployment exists.
 
 Step 22 was completed on 2026-12-08: PR #26 merged and main push run
 48061769828 succeeded. These results do not certify application security,
@@ -90,10 +90,10 @@ The primary objectives of DevLogAnalyzer are to:
 | -------------------------------- | -------------- | ------------------------------------------- |
 | Command-line application         | V1             | Foundation implemented                      |
 | Log file ingestion               | V1             | Adapter integrated and verified             |
-| Log parsing                      | V1             | Format integrated; concrete parser locally verified |
+| Log parsing                      | V1             | Format and concrete parser integrated |
 | Log level classification         | V1             | Domain classification integrated |
 | Filtering and searching          | V1             | Planned                                     |
-| Statistical analysis             | V1             | Planned                                     |
+| Statistical analysis             | V1             | Basic aggregate accounting locally verified |
 | Report generation                | V1             | Planned                                     |
 | Performance optimization         | V2             | Planned                                     |
 | Concurrent processing            | V2             | Planned                                     |
@@ -419,8 +419,20 @@ not sanitized output; their diagnostic representation redacts messages.
 with a `LogEntry` or `ParseResult.Malformed` with the original physical
 line number. Null input and oversized content propagate precondition
 failures. The adapter is stateless and performs no file I/O or logging.
-Messages remain untrusted; output protection and application wiring
-remain separate responsibilities.
+Messages remain untrusted; output protection and CLI wiring remain
+separate responsibilities.
+
+### Analysis Orchestration and Failure Handling
+
+`AnalyzeLogsService` implements `AnalyzeLogsUseCase` through injected
+`LogSource` and `LogParser` ports. It reads incrementally, validates physical
+line-number consistency, counts valid and malformed outcomes separately,
+and aggregates severity counts only for valid entries. It returns an
+`AnalysisResult` only after successful reading and resource closure.
+Fatal I/O failures become `LogAnalysisException`; unexpected contract
+failures propagate. The primary exception message is fixed, but internal
+causes and suppressed exceptions must not be exposed to users. No raw
+messages are emitted by this aggregate-only service.
 
 ## Security
 
@@ -614,8 +626,10 @@ PR #31 contribution run 49968938269 passed all 394 tests on Linux
 with 100% instruction, line and branch coverage. Main push run
 49971779494 succeeded on attempt 1. PR #32 contribution run 49990207405
 passed all 507 tests with 100% instruction, line and branch coverage.
-Main push run 49993164589 succeeded on attempt 1. Step 27 contribution
-CI remains pending.
+Main push run 49993164589 succeeded on attempt 1. PR #33 contribution
+run 50185396442 passed all 559 tests with 100% instruction, line and
+branch coverage. Main run 50306974578 succeeded on attempt 1. Step 28
+contribution CI remains pending.
 Additional test categories remain planned.
 
 ## License
